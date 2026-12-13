@@ -1,0 +1,1048 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\pgfplotsset{compat=1.18}
+\definecolor{unknownGrey}{gray}{0.88}
+\definecolor{ruledRed}{RGB}{194,44,40}
+\definecolor{ruledRedFill}{RGB}{242,184,182}
+\definecolor{provedGreen}{RGB}{18,128,54}
+\definecolor{provedGreenFill}{RGB}{170,224,186}
+\definecolor{fastPale}{RGB}{238,244,252}
+\definecolor{curveBlue}{RGB}{24,90,175}
+\definecolor{amberDark}{RGB}{176,102,12}
+\usepackage[margin=1in,footskip=28pt]{geometry}
+\emergencystretch=1.5em
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.65}
+\setcounter{topnumber}{4}
+\setcounter{totalnumber}{4}
+\usepackage[
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue,
+  pdftitle={The Converse No-Pumping Theorem, Replica-LP Boundaries, and All-Waveform Limits for Dynamic Catalysis},
+  pdfauthor={Dave Goel}
+]{hyperref}
+
+\setlist[enumerate]{leftmargin=2em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheoremstyle{breakthm}{5pt}{5pt}{\itshape}{}{\bfseries}{.}{\newline}{}
+\theoremstyle{breakthm}
+\newtheorem{openquestion}[theorem]{Open Question}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\relint}{relint}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\mean}{mean}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\Mult}{Mult}
+
+\title[Converse No-Pumping, Replica-LP Boundaries, and Dynamic Catalysis]{The Converse No-Pumping Theorem, Replica-LP Boundaries, and All-Waveform Limits for Dynamic Catalysis}
+\author{Dave Goel}
+
+\subjclass[2020]{Primary 82C35, 60J27, 49K15; Secondary 80A30, 90C05}
+\keywords{Stochastic no-pumping theorem, periodically driven Markov networks, replica linear programming, Bernstein storage functions, dynamic catalysis, Sabatier limit}
+
+\begin{document}
+
+\maketitle
+
+\vspace{-1.4em}
+\begin{center}
+\small First version: December 13, 2026. This version: December 13, 2026.
+\end{center}
+\vspace{0.6em}
+
+\begin{abstract}
+We resolve four open problems for periodically driven Markov networks and dynamic catalysis. First, we prove an exact necessary-and-sufficient converse to the stochastic No-Pumping Theorem: for any irreducible generator family and linear currents, the affine hull of period-averaged outputs equals an explicit affine subspace at free and fixed period, reducing under detailed balance at full reachable rank to conductance-ratio constancy on simple cycles, while finite words realize every relative interior point of the compact convex attainable region. Second, on complete graphs, one scalar control yields zero static, fast, or two-level current yet spans the cycle space via three-level cycles and explicitly synthesizes a sharp-order circulation ball in optimal quadratic hold count. Third, a nested replica LP hierarchy dual to Bernstein storage functions encloses the attainable region at a sharp inverse-square-root Hausdorff rate. Fourth, a Bellman value function proves an all-waveform catalytic cap matched by a two-stroke square wave, establishing unbounded linear separation over fast switching including uphill pumping.
+\end{abstract}
+
+\section{Introduction and Summary of Main Results}
+\label{sec:intro}
+
+Periodic temporal modulation of external control parameters—electric potentials, surface binding energies, strain, light, or chemical potentials—provides a general mechanism to drive finite-state stochastic networks and heterogeneous catalytic cycles out of equilibrium. Two major literatures have investigated this mechanism from complementary vantage points.
+
+In \emph{stochastic thermodynamics}, the \emph{No-Pumping Theorem} of Rahav, Horowitz, and Jarzynski~\cite{Rahav2008} and Chernyak and Sinitsyn~\cite{Chernyak2008}, refined by Maes, Neto\v{c}n\'y, and Thomas~\cite{Maes2010}, Mandal and Jarzynski~\cite{Mandal2011}, Chernyak, Klein, and Sinitsyn~\cite{Chernyak2012}, Asban and Rahav~\cite{Asban2014}, and Mandal~\cite{Mandal2014}, established sufficient algebraic and graphical conditions under which time-averaged net currents vanish identically for every periodic driving protocol, while Raz, Suba\c{s}\i, and Jarzynski~\cite{Raz2016} showed how engineered continuous protocols mimic a prescribed nonequilibrium steady state (NESS). Yet a \emph{necessary-and-sufficient converse} characterizing the exact linear span of attainable mean currents for an arbitrary restricted control family $\{Q_u\}$, together with a convergent constructive algorithm to enclose the full closed attainable current region $\mathcal{K}$, has remained open.
+
+In \emph{physical chemistry and heterogeneous catalysis}, theoretical and computational studies of dynamic or programmable catalysis—tracing back to Horn and Lin~\cite{Horn1967} and Bailey and Horn~\cite{Bailey1971}, and revitalized by Ardagh, Abdelrahman, and Dauenhauer~\cite{Ardagh2019}, Foley and Razdan~\cite{Foley2024}, Colombo Tedesco, Kitchin, and Laird~\cite{Colombo2024,Colombo2025}, Manoj et al.~\cite{Manoj2026}, and Flory et al.~\cite{Flory2026}—have shown that periodic binding-energy modulation can surpass the static Sabatier volcano peak. Recently, Generalised Superintelligence~\cite{GSI2026} proved log-concavity of static energetic-span turnover, established that for two states open-loop periodic driving cannot beat the convex-hull fast-switching ceiling (complementing Bogod and Rahav~\cite{Bogod2022}), exhibited a $9.3\%$ finite-frequency excess on a three-state ring, and certified a four-step oxygen-evolution floor cap via a degree-two Bernstein storage function. Nevertheless, three fundamental mathematical problems remained open:
+\begin{enumerate}
+\item \emph{Exact attainability and converse to no-pumping:} Given an arbitrary family of Markov generators $\{Q_u\}$ and linear current observables $\{C_u\}$, what are all universal linear constraints satisfied by every periodic protocol (both at free period and at any single fixed period $T > 0$), and when can a single scalar control synthesize arbitrary divergence-free circulations—with what sharp scaling in radius and hold count—despite yielding zero mean current for every static setting, fast-switching mixture, and two-level protocol?
+\item \emph{Computable outer boundaries of the full attainable region:} How can one construct monotonically tightening, certified outer approximations to the entire closed attainable region $\mathcal{K}$ in all directions simultaneously, with a provable non-asymptotic convergence rate?
+\item \emph{All-waveform dynamic catalysis limits versus fast switching:} In a thermodynamically consistent bidirectional catalytic cycle obeying Br\o nsted--Evans--Polanyi (BEP) and linear scaling relations (LSR) at fixed chemical affinity, how large can the separation between finite-frequency periodic driving and \emph{all} shrinking-period fast-switching mixtures grow, and can a single simple waveform be proved asymptotically optimal over \emph{all} measurable bounded periodic controls and \emph{all} periods—including in the endergonic uphill-pumping regime?
+\end{enumerate}
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=topax,
+  width=0.88\textwidth,
+  height=4.1cm,
+  xmode=log,
+  ymode=log,
+  xmin=100, xmax=10000,
+  ymin=2e-5, ymax=0.65,
+  ylabel={Turnover $J$},
+  xtick={100,300,1000,3000,10000},
+  xticklabels={},
+  ytick={1e-4,1e-3,1e-2,1e-1},
+  grid=both,
+  major grid style={gray!22},
+  minor grid style={gray!10},
+  title style={font=\bfseries\small, at={(0.0,1.02)}, anchor=south west},
+  title={(a) Before: fast-switching baseline; finite-frequency ceiling open ($b{=}2$)}
+]
+  \addplot[name path=toproof, domain=100:10000, samples=2, draw=none] {0.65};
+  \addplot[name path=topfloor, domain=100:10000, samples=2, draw=none] {2e-5};
+  \addplot[name path=fasttop, domain=100:10000, samples=60, very thick, curveBlue]
+    {1/(2 + 2*x + 2*sqrt(3*x))};
+  \addplot[unknownGrey, opacity=0.88] fill between[of=fasttop and toproof];
+  \addplot[fastPale, opacity=0.92] fill between[of=topfloor and fasttop];
+  \node[font=\bfseries\small, text=gray!42!black, align=center] at (axis cs:1250,0.042)
+    {? Open: attainable finite-frequency turnover \&\\universal all-waveform upper bound unknown};
+  \node[font=\footnotesize, text=curveBlue, anchor=west] at (axis cs:112,0.000062)
+    {Fast-switching baseline (sharp cap: Thm.~\ref{thm:bellman}(1))};
+\end{axis}
+
+\begin{axis}[
+  name=botax,
+  at={(topax.below south west)},
+  anchor=above north west,
+  yshift=-0.52cm,
+  width=0.88\textwidth,
+  height=5.0cm,
+  xmode=log,
+  ymode=log,
+  xmin=100, xmax=10000,
+  ymin=2e-5, ymax=1.05,
+  xlabel={Desorption contrast ratio $K$ (log scale)},
+  ylabel={Turnover $J$},
+  xtick={100,300,1000,3000,10000},
+  xticklabels={$10^2$,$3\times 10^2$,$10^3$,$3\times 10^3$,$10^4$},
+  ytick={1e-4,1e-3,1e-2,1e-1},
+  grid=both,
+  major grid style={gray!22},
+  minor grid style={gray!10},
+  clip mode=individual,
+  title style={font=\bfseries\small, at={(0.0,1.02)}, anchor=south west},
+  title={(b) This paper (Theorems~\ref{thm:bellman}--\ref{thm:bep}): Bellman cap vs.\ two-stroke BEP}
+]
+  \addplot[name path=botroof, domain=100:10000, samples=2, draw=none] {1.05};
+  \addplot[name path=botfloor, domain=100:10000, samples=2, draw=none] {2e-5};
+  \addplot[name path=fastbot, domain=100:10000, samples=60, very thick, curveBlue]
+    {1/(2 + 2*x + 2*sqrt(3*x))};
+  \addplot[name path=bellman, domain=100:10000, samples=60, very thick, ruledRed]
+    {0.030255 + 6/x};
+  \addplot[name path=twostroke, very thick, provedGreen]
+    coordinates {(100, 0.0310246) (400, 0.0303634) (10000, 0.0301476)};
+  \addplot[ruledRedFill, opacity=0.92] fill between[of=bellman and botroof];
+  \addplot[unknownGrey, opacity=0.80] fill between[of=twostroke and bellman];
+  \addplot[provedGreenFill, opacity=0.90] fill between[of=fastbot and twostroke];
+  \addplot[fastPale, opacity=0.92] fill between[of=botfloor and fastbot];
+
+  \addplot[only marks, clip=false, mark=*, mark size=2.1pt, provedGreen]
+    coordinates {(100, 0.0310246) (400, 0.0303634) (10000, 0.0301476)};
+  \addplot[only marks, clip=false, mark=square, mark size=3.0pt, mark options={solid, fill=none, draw=ruledRed, very thick}]
+    coordinates {(100, 0.090255) (400, 0.045255) (10000, 0.030855)};
+
+  \addplot[dashed, thick, black!75, domain=100:10000, samples=2] {0.030252};
+
+  \node[font=\bfseries\footnotesize, text=ruledRed, align=center] at (axis cs:1800,0.29)
+    {Ruled out for ALL measurable waveforms \& periods\\$J \le \rho(2) + 6/K$ (Bellman envelope)};
+  \node[font=\bfseries\footnotesize, text=provedGreen!80!black, align=center] at (axis cs:1150,0.0056)
+    {Certified two-stroke BEP advantage\\unbounded $\Theta(K)$ gain over fast};
+  \draw[<->, very thick, provedGreen!80!black] (axis cs:8000,0.000068) -- (axis cs:8000,0.0255);
+  \node[font=\bfseries\footnotesize, text=provedGreen!80!black, align=right, anchor=east] at (axis cs:7200,0.00088)
+    {$>613.455\times$ fast\\($>97.70\%$ of cap)};
+  \node[font=\scriptsize, text=black!80, anchor=north west] at (axis cs:112,0.0170)
+    {$\rho(2)\approx 0.030$};
+  \node[font=\scriptsize, text=curveBlue, anchor=west] at (axis cs:112,0.000062)
+    {Fast cap $J_{\mathrm{fast}}(K) = \frac{1}{2+2K+2\sqrt{3K}} \sim (2K)^{-1}$};
+\end{axis}
+\end{tikzpicture}
+\caption{Uphill dynamic catalysis ($b = 2$, pumping against a $\ln 2$ chemical potential gradient) in the canonical bidirectional three-state catalytic cycle as a function of desorption contrast $K$. \emph{Top (before):} Shrinking-period fast-switching mixtures lie below the collapsing convex-hull baseline (whose exact sharp ceiling $J_{\mathrm{fast}}(K)$ is proved in Theorem~\ref{thm:bellman}(1)), leaving finite-frequency reach and any all-waveform upper bound open. \emph{Bottom (this paper):} Theorem~\ref{thm:bellman}(2) rules out every measurable waveform above the explicit Bellman curve $\rho(2) + 6/K$ (red; hollow red squares at $K = 10^2, 400, 10^4$), while Theorem~\ref{thm:bep} and validated interval-arithmetic two-stroke BEP witnesses along $R = 10\sqrt{K}$ (green dots at $K = 10^2, 400, 10^4$, with certified turnovers $0.0310246$, $0.0303634$, and $0.0301476$) attain $>97.70\%$ of the global ceiling and $>613.455\times$ the fast cap at $K = 10^4$.}
+\label{fig:before_after}
+\end{figure}
+
+Figure~\ref{fig:before_after} illustrates our resolution of the dynamic-catalysis problem in the uphill-pumping regime, and Table~\ref{tab:pillars} contrasts the prior state of the art against our four unified theorems.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{5.8cm} >{\raggedright\arraybackslash}p{2.8cm} @{}}
+\toprule
+\textbf{Pillar} & \textbf{Prior State (Before)} & \textbf{This Paper (After: New Theorem)} & \textbf{Certificates} \\
+\midrule
+\textbf{\S\ref{sec:converse}} No-Pumping Converse & Sufficient no-pumping criteria~\cite{Rahav2008,Chernyak2008,Maes2010,Mandal2014}; NESS mimicking via continuous protocols~\cite{Raz2016}. & Exact iff affine hull $c_0 + \mathcal{W}$ (free period $\le r+1$ holds \& every fixed $T>0$); detailed-balance cycle-constancy iff criterion on $2$-connected blocks at full rank; Brouwer synthesis of $\relint(\mathcal{K})$. & Exact rational bowtie-and-bridge verification. \\
+\textbf{\S\ref{sec:scalar}} Scalar Control on $K_n$ & Adiabatic Berry-phase pump flux~\cite{Sinitsyn2007}; non-Arrhenius destination symmetries~\cite{Martirosyan2017}. & Zero static / fast / two-level current vs.\ $3$-hold span of $\ker B$; explicit palindromic ball $\|J\|_F < 49c/(128T)$ in optimal $\Theta(n^2)$ pure holds at $T=\Theta(n)$ ($r_n(T) = \Theta(1/n)$ for $T \ge n$ in $O(nT)$ holds). & Validated Krawczyk contractions for $K_3,K_4,K_5$ ($<3.14\times 10^{-7}$). \\
+\textbf{\S\ref{sec:replica}} Replica-LP Hierarchy & Forward mean-field limits~\cite{Kurtz1970,Gast2012}; degree-2 Bernstein floor cap on OER~\cite{GSI2026}. & Nested outer sets $\mathcal{K} \subseteq \mathcal{K}_{N+1} \subseteq \mathcal{K}_N$ dual to degree-$N$ Bernstein storage LPs; uniform $d_H(\mathcal{K}_N,\mathcal{K}) \le C/\sqrt{N}$ \& matching $\Omega(1/\sqrt{N})$ sharpness. & 30 exact-integer LP duals ($N=2\text{--}32$, up to 294{,}525 inequalities; $95.84\%$--$96.22\%$ on $K_4,K_5$). \\
+\textbf{\S\ref{sec:catalysis}--\S\ref{sec:benchmarks}} Dynamic Catalysis & Numerical resonance gains~\cite{Ardagh2019,Foley2024}; $n=2$ fast optimality \& $9.3\%$ 3-state example~\cite{GSI2026}. & All-waveform Bellman cap $J \le \rho(b) + C(b)/K$ (matched to $O(1/K)$ by 2-stroke BEP) vs.\ sharp fast cap $1/[2+bK+2\sqrt{(1+b)K}]$; $\Theta(K)$ gain incl.\ uphill $b>1$; work frontier. & Validated interval arithmetic ($>613.455\times$ uphill, $>18{,}349.8\times$ published, $>27.614\times$ nonneg.\ barrier). \\
+\bottomrule
+\end{tabular}
+\vspace{5pt}
+\caption{Before-versus-after comparison across the four pillars established in this paper. All quantitative certificates are verified independently using arbitrary-precision interval arithmetic and exact integer/rational arithmetic.}
+\label{tab:pillars}
+\end{table}
+
+\medskip\noindent
+\textbf{Notation convention.}
+To keep notation unambiguous across stochastic network theory and catalytic kinetics, we reserve $\mathcal{K}$ and $\mathcal{K}_N$ for the closed attainable current region and its $N$-replica outer approximations (\S\ref{sec:converse} and \S\ref{sec:replica}), $K_n$ (always subscripted) for the complete graph on $n$ vertices (\S\ref{sec:scalar}), and $K$ for the dimensionless desorption contrast ratio (\S\ref{sec:catalysis}--\S\ref{sec:benchmarks}). Similarly, $\mathcal{W}$ denotes the attainable current linear span (\S\ref{sec:converse}) while $W$ denotes external thermodynamic work rate (\S\ref{sec:benchmarks}); $B$ denotes the vertex--edge incidence matrix (\S\ref{sec:converse}), $\widetilde{J} = \Pi^{-1} J \Pi^{-T}$ the transformed circulation matrix (\S\ref{sec:scalar}), and $\mathrm{A},\mathrm{B},\mathrm{A}^*,\mathrm{B}^*$ chemical species (\S\ref{sec:catalysis}--\S\ref{sec:benchmarks}). All theorems apply strictly to explicit continuous-time Markov and mean-field kinetic classes; no experimental catalyst material validation is claimed.
+
+\section{Exact Converse to the Stochastic No-Pumping Theorem}
+\label{sec:converse}
+
+\subsection{Setup and Exact Affine Hull}
+
+Fix $n \ge 2$ and consider column probability vectors $p \in \Delta_{n-1} = \{p \in \mathbb{R}_{\ge 0}^n : \mathbf{1}^T p = 1\}$ evolving under $p'(t) = Q_{u(t)} p(t)$, where $\{Q_u\}_{u \in U}$ is a family of $n$-state conservative ($\mathbf{1}^T Q_u = 0$), irreducible continuous-time Markov generators and $\{C_u\}_{u \in U}$ are linear output maps $p \mapsto C_u p \in \mathbb{R}^m$ (encompassing net edge currents, gas fluxes, work rates, or arbitrary linear combinations). Unless stated otherwise (Theorem~\ref{thm:converse}'s finite-word affine hull requires only irreducibility), we assume throughout that $U$ is a compact metric space and $u \mapsto (Q_u, C_u)$ is continuous, so all rates and output norms are uniformly bounded. Admissible finite periodic words choose any finite sequence of settings $(u_1,\dots,u_k)$ with positive durations $(t_1,\dots,t_k)$ and period $T = \sum_{j=1}^k t_j > 0$. Let $\mathcal{A} \subseteq \mathbb{R}^m$ denote the set of time-averaged outputs $\bar{c} = \frac{1}{T}\int_0^T C_{u(t)} p(t)\,dt$ over all finite periodic words (with free period), and let $\mathcal{K} = \overline{\mathcal{A}}$ be its closure.
+
+For every finite periodic word, each factor $\exp(t_j Q_{u_j})$ is strictly positive by irreducibility, so the period propagator $M$ is strictly positive and stochastic, possessing a unique attracting periodic state $p(0) = p(T)$ and well-defined mean output $\bar{c}$. Under compact $U$ and continuous $Q_u$, the same strict positivity holds for every measurable protocol: by compactness and irreducibility, finitely many strongly connected directed rate patterns with entries bounded below by some $\varepsilon_0 > 0$ cover $U$, so at least one occurs on a set of positive time measure; splitting that set into $n-1$ time-ordered subsets of positive measure with uniformly bounded escape rates yields strictly positive transition probabilities between all state pairs (see \S\ref{sec:replica_conv} for the explicit uniform entrywise lower bound).
+
+Fix an arbitrary reference setting $0 \in U$, with unique stationary distribution $\pi_0$ ($Q_0 \pi_0 = 0$, $\mathbf{1}^T \pi_0 = 1$) and static mean output $c_0 = C_0 \pi_0$. Since $\ker Q_0 = \operatorname{span}\{\pi_0\}$, $\im Q_0 = \{v \in \mathbb{R}^n : \mathbf{1}^T v = 0\}$, and $(C_0 - c_0\mathbf{1}^T)\pi_0 = 0$, there exists a unique matrix $H \in \mathbb{R}^{m \times n}$ solving the Poisson equation
+\begin{equation}
+H Q_0 = C_0 - c_0 \mathbf{1}^T, \qquad H \pi_0 = 0.
+\label{eq:poisson}
+\end{equation}
+Define the residual output maps $R_u = C_u - c_0 \mathbf{1}^T - H Q_u$ (so $R_0 = 0$). Let $V \subseteq \mathbb{R}^n$ be the smallest subspace containing $\pi_0$ that is invariant under $Q_u$ for all $u \in U$, built iteratively from $\operatorname{span}\{\pi_0\}$ by adjoining $Q_u V$ until rank stabilization at dimension $r = \dim V \le n$. Define the linear subspace
+\begin{equation}
+\mathcal{W} = \operatorname{span}\{R_u v : u \in U,\; v \in V\} \subseteq \mathbb{R}^m.
+\label{eq:W_def}
+\end{equation}
+
+\begin{theorem}[Exact Converse to the Stochastic No-Pumping Theorem]
+\label{thm:converse}
+For any family of irreducible finite-state generators $\{Q_u\}_{u \in U}$ and linear outputs $\{C_u\}_{u \in U}$, the affine hull of the periodic mean outputs $\mathcal{A}$ is identically $c_0 + \mathcal{W}$. This equality holds even when restricted to any single prescribed period $T > 0$ (where $T$-periodic protocols include integer repetitions of shorter words). When the period is free, finite periodic words with at most $r + 1 \le n + 1$ constant holds already generate the full affine hull $c_0 + \mathcal{W}$. Equivalently, a scalar linear output averages to a constant $c$ over every periodic protocol if and only if, as a linear functional on $V$, $C_u v = c\,\mathbf{1}^T v + h^T Q_u v$ for a common potential $h \in \mathbb{R}^n$ and all $u \in U$, $v \in V$.
+\end{theorem}
+
+\begin{proof}
+Every periodic trajectory satisfies $p(t) \in V$ for all $t$, because $\pi_0 \in V$, $V$ is closed and $\exp(t Q_u)$-invariant, and the periodic state is the limit of forward propagations from $\pi_0$. Time-averaging $C_u p - c_0 \mathbf{1}^T p = R_u p + H Q_u p = R_u p + \frac{d}{dt}(H p)$ over $[0,T]$ eliminates the exact derivative term, giving $\bar{c} - c_0 = \frac{1}{T}\int_0^T R_{u(t)} p(t)\,dt \in \mathcal{W}$ (valid for all measurable protocols under compact $U$ as well).
+
+For the converse, let $\ell \in (\mathbb{R}^m)^*$ be any row vector annihilating $\bar{c} - c_0$ on every periodic word of at most $r+1$ holds. Take any prefix word $w$ of at most $r$ holds with total duration $S$, and append a hold at setting $0$ of duration $L > 0$. The resulting $(\le r+1)$-hold periodic word has periodic starting state $p_L(0) = e^{L Q_0} M_w p_L(0)$. Since $R_0 = 0$, the appended hold contributes identically zero to $\int_0^{S+L} \ell R_{u(t)} p_L(t)\,dt = 0$, hence $\int_0^S \ell R_{u(t)} p_L(t)\,dt = 0$ for all $L > 0$. As $L \to \infty$, $e^{L Q_0} \to \pi_0 \mathbf{1}^T$ uniformly, so $p_L(0) \to \pi_0$ and therefore $\int_0^S \ell R_{u(t)} p_{\pi_0}(t)\,dt = 0$ for the trajectory starting at $\pi_0$. Taking $w$ to be any prefix $(Q_1,t_1),\dots,(Q_k,t_k)$ ($k \le r-1$) followed by a final hold $(u,t_u)$ and differentiating with respect to $t_u$ at $0^+$ yields
+\begin{equation}
+\ell R_u \exp(t_k Q_k)\cdots \exp(t_1 Q_1)\pi_0 = 0 \qquad (k \le r - 1).
+\label{eq:prefix_deriv}
+\end{equation}
+Taking mixed right partial derivatives at $t_1 = \dots = t_k = 0^+$ yields $\ell R_u Q_k \cdots Q_1 \pi_0 = 0$ for all $k \le r-1$ and all $u_1,\dots,u_k,u \in U$. By rank stabilization of the iterative construction of $V$, these vectors through word length $r-1$ span $V$. Thus $\ell$ annihilates $\mathcal{W}$, and finite-dimensional duality gives $\aff(\mathcal{A}) = c_0 + \mathcal{W}$.
+
+For the fixed-period refinement at any prescribed $T > 0$, fix any finite word with positive duration fractions $\alpha_1,\dots,\alpha_k$ ($\sum \alpha_j = 1$) and total duration $s > 0$. Its monodromy matrix $M(s) = \prod_j \exp(s\alpha_j Q_{u_j})$ is entire in $s$, and $(M(s)-I)/s = \bar{Q} + O(s)$ where $\bar{Q} = \sum_j \alpha_j Q_{u_j}$ is irreducible. Replacing one redundant row of $(M(s)-I)/s$ by $\mathbf{1}^T$ yields a matrix analytic near $s=0$ and nonsingular at $s=0$ (since $\ker \bar{Q} = \operatorname{span}\{\bar{\pi}\}$ with $\mathbf{1}^T \bar{\pi} = 1$). Hence the periodic state $p_s(0)$ and mean output $f(s)$ are real-analytic on a neighborhood of $[0,\infty)$. Any $\ell$ annihilating $\bar{c} - c_0$ on all $T$-periodic words annihilates $f(T/m) - c_0$ for every integer $m \ge 1$ by $m$-fold repetition; since $T/m \to 0$ accumulates at the regular point $s=0$, $\ell(f(s) - c_0) \equiv 0$ for all $s > 0$. Applying this to every word proves that $T$-periodic outputs already have affine hull $c_0 + \mathcal{W}$ (while repetition can increase hold count, so the $\le r+1$ witness bound is a free-period statement).
+\end{proof}
+
+\begin{remark}
+For a finite rational-entry alphabet $U$, the exact subspaces $V$ and $\mathcal{W}$ are computed in finite exact rational arithmetic by Krylov rank stabilization. For a continuous family with a fixed reference pair $(Q_0,C_0)$, $V$ and $\mathcal{W}$ depend on the affine span of the joint pairs $(Q_u,C_u)$ (equivalently the linear span of $(1,Q_u,C_u)$); a finite sampled grid cannot certify $\mathcal{W}$ unless its affine span matches the full family.
+\end{remark}
+
+\subsection{Exact Graph Criterion for Detailed-Balance Networks}
+
+Suppose every generator $Q_u$ obeys detailed balance on a fixed connected undirected graph $G = (\mathcal{V},\mathcal{E})$ with positive forward and reverse rates on every edge. Fix an arbitrary edge orientation and let $B \in \mathbb{R}^{n \times |\mathcal{E}|}$ be the vertex--edge incidence matrix ($-1$ at tail, $+1$ at head). Let $D_u = \diag(\pi_u)$ be the stationary probabilities and $G_u = \diag(g_u(e))$ the diagonal matrix of symmetric equilibrium edge conductances $g_u(e) = \pi_u(i)k_{ij}(u) = \pi_u(j)k_{ji}(u) > 0$. The instantaneous net edge-current vector is $C_u p = -G_u B^T D_u^{-1} p$, with $Q_u = B C_u$ and $c_0 = 0$.
+
+\begin{theorem}[Exact Detailed-Balance Cycle-Constancy Criterion]
+\label{thm:db_graph}
+In any connected reversible network family, the attainable edge-current linear span is
+\begin{equation}
+\mathcal{W} = \ker B \cap \sum_{u \in U} C_u V.
+\label{eq:W_db}
+\end{equation}
+Whenever the reachable subspace has full rank ($V = \mathbb{R}^n$), $\mathcal{W} = \{0\}$ if and only if for every $u \in U$, the conductance ratio $g_u(e)/g_0(e)$ is constant around every simple cycle of $G$ (equivalently, constant on each $2$-connected block, with no restriction on bridges or across articulation vertices).
+\end{theorem}
+
+\begin{proof}
+Since $Q_0$ preserves $V$ and $\ker Q_0 = \operatorname{span}\{\pi_0\} \subseteq V$, rank--nullity gives $Q_0 V = V \cap \{\mathbf{1}^T w = 0\}$. For any $v \in V$ and $z = C_u v$, $B z = Q_u v \in V \cap \{\mathbf{1}^T w = 0\} = Q_0 V$, so $B z = Q_0 w$ for some $w \in V$. Then $H B z = H Q_0 w = C_0 w \in C_0 V$ and $B H B z = B C_0 w = Q_0 w = B z$. Hence $R_u v = (I - H B) C_u v \in \ker B \cap \sum_u C_u V$. Conversely, any $z = \sum_i C_{u_i} v_i \in \ker B$ obeys $z = (I - H B) z = \sum_i R_{u_i} v_i \in \mathcal{W}$, proving~\eqref{eq:W_db}.
+
+When $V = \mathbb{R}^n$, invertibility of $D_u$ gives $C_u V = G_u \im(B^T)$. Since $\ker B = (\im B^T)^\perp$ and $G_0 > 0$, $\dim(G_0 \im B^T) + \dim \ker B = |\mathcal{E}|$ with trivial intersection, so $\ker B \cap \sum_u G_u \im(B^T) = \{0\}$ iff $G_u \im(B^T) = G_0 \im(B^T)$ for every $u$. Equivalently, the positive diagonal scaling $G_0^{-1} G_u$ preserves $\im(B^T)$ and hence preserves its orthogonal complement $\ker B$ (the cycle space). A signed indicator vector of a simple cycle remains divergence-free under positive diagonal scaling iff all edge weights on that cycle are equal; since simple cycles span $\ker B$, this holds iff $g_u(e)/g_0(e)$ is constant on every simple cycle. When $\dim V < n$, \eqref{eq:W_db} governs—for instance, a common equilibrium $\pi_u \equiv \pi_0$ forces $V = \operatorname{span}\{\pi_0\}$ and $\mathcal{W} = \{0\}$ even when cycle conductance ratios vary arbitrarily.
+\end{proof}
+
+Exact rational Krylov verification on a six-vertex bowtie-plus-bridge graph confirms all four regimes of Theorem~\ref{thm:db_graph}: tied cycle ratios with an unconstrained bridge give $(\dim V, \dim \mathcal{W}) = (6,0)$; breaking conductance constancy on one triangle gives $(6,1)$; breaking both gives $(6,2)$; and a common equilibrium with broken cycle ratios gives $(1,0)$. Maes, Neto\v{c}n\'y, and Thomas~\cite{Maes2010} noted that sufficient no-pumping conditions constrain only loop edges, and Mandal~\cite{Mandal2014} unified sufficient criteria across pump classes; Theorem~\ref{thm:db_graph} sharpens these into an exact necessary-and-sufficient criterion on $2$-connected blocks at full reachable rank.
+
+\subsection{Convexity of the Closure and Relative-Interior Synthesis}
+
+\begin{theorem}[Convex Closure and Brouwer Exact Synthesis]
+\label{thm:convex_brouwer}
+For bounded output families (in particular, compact metric $U$ and continuous $(Q_u, C_u)$), the closure $\mathcal{K} = \overline{\mathcal{A}}$ of achievable finite-word periodic mean outputs is compact and convex, and every point $a \in \relint(\mathcal{K})$ is realized exactly by a single finite periodic word (in fact, at every sufficiently large prescribed period $T$).
+\end{theorem}
+
+\begin{proof}
+Boundedness of $\{C_u\}$ makes $\mathcal{A}$ bounded, hence $\mathcal{K} = \overline{\mathcal{A}}$ is compact. Choose finitely many words $w_1,\dots,w_s$ with mean outputs $a_1,\dots,a_s \in \mathcal{A}$ and weights $\lambda \in \Delta_{s-1}$. For large $T > 0$, build a concatenated word running each $w_i$ repeatedly for duration $T\lambda_i$ (truncating the final repetition cleanly if $T\lambda_i$ is not an integer multiple of $w_i$'s period). Since each constituent word has a strictly positive contraction propagator, the cumulative output error over any block of length $T\lambda_i$ relative to its stationary average $T\lambda_i a_i$ is uniformly $O(1)$ independently of the incoming state (a convergent geometric series plus at most one partial cycle). Hence the exact periodic mean map $F_T(\lambda)$ satisfies $\|F_T(\lambda) - \sum_i \lambda_i a_i\| = O(1/T)$ uniformly over $\Delta_{s-1}$ and is continuous in $\lambda$. Letting $T \to \infty$ proves convexity of $\mathcal{K}$.
+
+If $\dim \mathcal{K} = 0$ the claim is immediate. Otherwise, for any $a \in \relint(\mathcal{K})$, choose a full-dimensional simplex in $c_0 + \mathcal{W}$ with vertices in $\mathcal{A}$ containing $a$ strictly in its interior. Let $B_\varepsilon(a)$ be a closed ball inside this simplex and $\lambda(z)$ the affine barycentric coordinates of $z \in B_\varepsilon(a)$. For sufficiently large $T$, $\|F_T(\lambda(z)) - z\| \le \varepsilon$ on $B_\varepsilon(a)$, so the continuous map $z \mapsto z + a - F_T(\lambda(z))$ sends $B_\varepsilon(a)$ into itself. By Brouwer's fixed-point theorem, some $z^* \in B_\varepsilon(a)$ satisfies $F_T(\lambda(z^*)) = a$, yielding an exact finite periodic word realizing $a$.
+\end{proof}
+
+\section{Single-Scalar Control on $K_n$ and Sharp Fixed-Period Circulation Synthesis}
+\label{sec:scalar}
+
+\subsection{Two-Level Nullity versus Full $K_n$ Cycle-Space Reachability}
+
+On the complete graph $K_n$ ($n \ge 3$), consider the single-parameter log-linear detailed-balance destination-rate family (in the destination-rate class of Martirosyan~\cite{Martirosyan2017}):
+\begin{equation}
+k_{ij}(u) = q_j(u) = \exp((j - 1)u) \qquad (i \neq j,\; j = 1,\dots,n),
+\label{eq:loglin}
+\end{equation}
+where the scalar control $u$ varies over any compact interval with nonempty interior. At every $u$, detailed balance holds with stationary vector $\pi(u) = q(u)/Z(u)$, $Z(u) = \sum_{j=1}^n q_j(u)$. The master equation and skew-symmetric edge-current matrix simplify to
+\begin{equation}
+p'(t) = q(u(t)) - Z(u(t))p(t), \qquad j_{ij} = p_i q_j - p_j q_i = p_i p_j' - p_j p_i' = (p \wedge p')_{ij},
+\label{eq:wedge}
+\end{equation}
+where $(v \wedge w)_{ij} = v_i w_j - v_j w_i$.
+
+\begin{theorem}[Complete-Graph Two-Level versus Three-Level Dichotomy]
+\label{thm:kn_dichotomy}
+For the scalar log-linear family~\eqref{eq:loglin} on $K_n$:
+\begin{enumerate}
+\item Every static setting, every fast-switching mixture, and every two-level periodic protocol of arbitrary waveform shape yield zero time-averaged edge current ($J = 0$).
+\item Any three-hold cycle visiting equilibria $A, B, C$ with hold contraction factors $a,b,c \in (0,1)$ (where $a = \exp(-Z_A t_A)$, etc.) obeys the exact finite-frequency area law (complementing the adiabatic geometric Berry-phase pump flux of Sinitsyn and Nemenman~\cite{Sinitsyn2007})
+\begin{equation}
+\oint p \wedge dp = \frac{(1-a)(1-b)(1-c)}{1 - abc}\,(A - C) \wedge (B - C).
+\label{eq:arealaw}
+\end{equation}
+Reversing hold order negates the current while preserving total period and dwell histogram.
+\item Finite three-hold words over $n$ distinct scalar levels span the entire $\binom{n-1}{2}$-dimensional cycle space $\ker B$ of $K_n$ with both signs; hence every sufficiently small divergence-free circulation matrix on $K_n$ is realized exactly by a finite periodic word using those $n$ scalar levels.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Any convex combination of destination-rate generators is again a destination-rate generator in detailed balance, so all static settings and fast-switching mixtures yield $J = 0$. Under any two-level protocol switching between $u_1$ and $u_2$ with equilibria $A = \pi(u_1)$ and $B = \pi(u_2)$, the closed affine segment joining $A$ and $B$ is forward-invariant and globally attracting, so the periodic orbit takes the form $p(t) = A + \lambda(t)(B-A)$ for a periodic scalar $\lambda(t) \in [0,1]$. Along this segment, $p \wedge p' = \lambda'(t)(A \wedge B)$ is an exact time derivative, so $\oint p \wedge dp = (\lambda(T)-\lambda(0))(A \wedge B) = 0$.
+
+For a three-hold cycle toward $A, B, C$ with contractions $a,b,c$, the periodic triangle vertices are $p_0 = [bc(1-a)A + c(1-b)B + (1-c)C]/(1-abc)$, $p_1 = a p_0 + (1-a)A$, and $p_2 = b p_1 + (1-b)B$. Each hold traces a straight segment, so $\oint p \wedge dp = (p_1 - p_0) \wedge (p_2 - p_0)$. Direct algebra gives $p_1 - p_0 = \frac{1-a}{1-abc}[(1-c)(A-C) + c(1-b)(A-B)]$ and $p_2 - p_0 = \frac{1-c}{1-abc}[(1-b)(B-C) + b(1-a)(A-C)]$; expanding the antisymmetric wedge yields~\eqref{eq:arealaw}. Choosing $n$ distinct levels $u_1,\dots,u_n$, their unnormalized vectors $q(u_k)$ form an invertible Vandermonde matrix, so their equilibria $\pi(u_k)$ are affinely independent and the $n-1$ differences $\pi(u_k) - \pi(u_n)$ form a basis of the mass-zero subspace. Their $\binom{n-1}{2}$ pairwise wedges are linearly independent and span $\ker B$ with both signs (by reversal). Theorem~\ref{thm:convex_brouwer} then yields exact finite-word realization of a neighborhood of $0$ in $\ker B$.
+\end{proof}
+
+\subsection{Sharp $\Theta(1/n)$ Fixed-Period Radius and Explicit $\Theta(n^2)$-Hold Palindromic Synthesis}
+
+To obtain uniformly bounded rates ($\le 1$) and pin down the exact asymptotic scaling of the realizable circulation ball at prescribed periods $T > 0$, define for $n \ge 3$ the normalized destination-rate family ($Z \equiv 1$, $q = \pi$) with log-linear equilibrium ratios:
+\begin{equation}
+\pi_j(u) = \frac{\exp(\kappa(2ju - j^2))}{\sum_{r=1}^n \exp(\kappa(2ru - r^2))}, \qquad 1 \le u \le n, \qquad \kappa = \ln(16n).
+\label{eq:norm_dest}
+\end{equation}
+All static, fast-switching, and two-level mean currents remain identically zero. Let $\Pi$ be the $n \times n$ column-stochastic matrix with columns $\pi(1),\dots,\pi(n)$, and let $r_n(T)$ denote the supremal radius of a Frobenius ball about $0$ in the skew divergence-free circulation space $\mathcal{C}_n = \{J \in \mathbb{R}^{n \times n} : J^T = -J,\; J\mathbf{1} = 0\}$ exactly realizable by finite $T$-periodic words using only the $n$ integer levels $u \in \{1,\dots,n\}$ of~\eqref{eq:norm_dest}.
+
+\begin{theorem}[Sharp $\Theta(1/n)$ Synthesis Radius and Optimal $\Theta(n^2)$-Hold Construction]
+\label{thm:palindromic}
+For $n \ge 3$ and any prescribed period $T > 0$, set $a = T/(16n)$, $\lambda = e^{-a}$, and $c = (1-\lambda)^2/(1 + \lambda + \lambda^2)$. Then:
+\begin{enumerate}
+\item \emph{(Sharp $\Theta(1/n)$ radius)}
+\begin{equation}
+\frac{49 c}{128\,T} \;\le\; r_n(T) \;\le\; \frac{\sqrt{6}}{3\lfloor n/3 \rfloor}.
+\label{eq:rn_bounds}
+\end{equation}
+The lower bound holds for any $n$ normalized destination columns $\Pi$ with induced $\ell^1$ matrix norm $\|\Pi - I\|_1 \le 1/8$, and in fact synthesizes every $J \in \mathcal{C}_n$ with entrywise $\ell^1$ norm $|J|_e = \sum_{i,j}|J_{ij}| < 49 c n/(128T)$. The upper bound holds even when all real levels in~\eqref{eq:norm_dest} are permitted. Hence the bounds~\eqref{eq:rn_bounds} match in order at $T = \Theta(n)$ (including $T = 2\pi(n-2)$), giving $r_n(T) = \Theta(1/n)$ in at most $16n(2n-1) = \Theta(n^2)$ pure holds; for every $T \ge n$, repeating $\lfloor T/n \rfloor$ copies of the period-$T/\lfloor T/n \rfloor \in [n,2n)$ construction extends $r_n(T) = \Theta(1/n)$ using $O(nT)$ pure holds (and $\sup_{T>0} r_n(T) = \Theta(1/n)$).
+\item \emph{(Explicit construction with optimal $\Theta(n^2)$ pure holds)} Every target $J \in \mathcal{C}_n$ with $\|J\|_F < 49c/(128T)$ is realized explicitly (without fixed-point theorems) by a finite $T$-periodic word of at most $16n(2n-1)$ pure holds. Conversely, covering any positive-radius ball in $\mathcal{C}_n$ at fixed $T$ requires at least $D + 1 = \binom{n-1}{2} + 1$ holds for integer levels $u \in \{1,\dots,n\}$, and at least $\lceil(D+1)/2\rceil$ holds even for continuous scalar levels—hence optimal $\Theta(n^2)$ hold-count order in both cases.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Change of coordinates:} At $u = i$, $2ji - j^2 = i^2 - (j-i)^2$, so $\pi_j(i)/\pi_i(i) \le e^{-\kappa} = 1/(16n)$ for $j \neq i$. Thus $\|\Pi - I\|_1 = 2\max_j \sum_{i\neq j} \pi_i(j) \le 2(n-1)/(16n) < 1/8$, giving $\|\Pi^{-1}\|_1 \le 8/7$. For a relaxed control $w(t) \in \Delta_{n-1}$, let $z' = w - z$, $p = \Pi z$, and $q = \Pi w$; the physical mean current is $\Pi \mean(z \wedge w) \Pi^T$. Given target $J \in \mathcal{C}_n$, set $\widetilde{J} = \Pi^{-1} J \Pi^{-T}$. Since $\Pi$ is column-stochastic, $\widetilde{J}^T = -\widetilde{J}$ and $\widetilde{J}\mathbf{1} = 0$. Moreover,
+\begin{equation}
+|\widetilde{J}|_e \le \|\Pi^{-1}\|_1^2 |J|_e \le \left(\frac{8}{7}\right)^2 |J|_e \le \left(\frac{8}{7}\right)^2 n \|J\|_F.
+\label{eq:Jtilde_norm}
+\end{equation}
+Hence $\|J\|_F < 49c/(128T)$ (or $|J|_e < 49cn/(128T)$) implies $|\widetilde{J}|_e < cn/(2T)$.
+
+\emph{Four-hold block identity:} Over a hold of duration $a$ with constant weight $w_j$, the update and integrated current are $z_{j+1} = \lambda z_j + (1-\lambda)w_j$ and $I_j = (1-\lambda) z_j \wedge w_j$. Let $o = \frac{1}{n}\mathbf{1}$. Inside a four-hold block ($j = 0,1,2,3$), take baseline $w_j^0 = d + f_j v$ with $v = e_i - o$ and $f = (1/2,0,0,0)$, and perturb to $w_j = w_j^0 + h_j Y$ where
+\begin{equation}
+H_{\lambda} = 1 + \lambda + \lambda^{-1}, \qquad h = \left(-\frac{1}{H_\lambda},\; 1,\; -1,\; \frac{1}{H_\lambda}\right).
+\label{eq:fourhold}
+\end{equation}
+Because $\sum_{j=0}^3 h_j s^j = (s-1)(s-\lambda)(s-\lambda^{-1})/H_\lambda$, we have $\sum h_j = \sum \lambda^j h_j = \sum \lambda^{3-j} h_j = 0$. The third identity leaves the block exit state $z_4$ identically unchanged for every incoming $z_0$, and the second cancels the incoming-state current perturbation $(1-\lambda)(\sum \lambda^j h_j) z_0 \wedge Y = 0$. Expanding the within-block perturbation (noting $Y \wedge Y = 0$) gives
+\begin{equation}
+\Delta I = (1-\lambda)^2 \sum_{0 \le j < k \le 3} \lambda^{k-j-1} \big[(h_k - h_j)\, d \wedge Y + (f_j h_k - h_j f_k)\, v \wedge Y\big].
+\label{eq:deltaI}
+\end{equation}
+The coefficient of $d \wedge Y$ equals $\sum_k h_k \frac{1-\lambda^k}{1-\lambda} - \sum_j h_j \frac{1-\lambda^{3-j}}{1-\lambda} = 0$. For $v \wedge Y$, only $j=0$ survives, yielding $(1-\lambda)^2 \cdot \frac{1}{2}(h_1 + \lambda h_2 + \lambda^2 h_3) = \frac{(1-\lambda)^2}{2(1+\lambda+\lambda^2)} = \frac{c}{2}$. Thus the exact block increment is $(c/2)\,v \wedge Y$, independently of the rest of the word.
+
+\emph{Allocation and palindromic cancellation:} Let $\tilde{j}_i$ be the transpose of row $i$ of $\widetilde{J}$ (so $\mathbf{1}^T \tilde{j}_i = 0$ and $\sum_i \tilde{j}_i = 0$). Set $N_i = 1 + \lfloor 2T\|\tilde{j}_i\|_1 / c \rfloor$ and $Y_i = T\tilde{j}_i/(c N_i)$. Then $\sum_{i=1}^n N_i \le n + 2T|\widetilde{J}|_e/c < 2n$ and $\|Y_i\|_1 < 1/2$. Partition the first half of the period ($8na = T/2$) into $2n$ four-hold blocks: assign $N_i$ blocks to index $i$ with $d = |Y_i| + (1 - \|Y_i\|_1)o$ (entrywise absolute value), and fill unused blocks with $w = o$. Since $1 - \|Y_i\|_1 > 1/2$, $f_j \in \{0,1/2\}$, and $|h_j| \le 1$, every $w_j$ has unit mass and strictly positive entries. Append the time reversal of the \emph{unperturbed} first half to complete period $T$ ($16n$ relaxed holds). The full unperturbed baseline is palindromic and thus has zero integrated current (in $z(t) = \int_0^\infty e^{-s} w(t-s)\,ds$, time reversal sends $w(t-s)\wedge w(t)$ to $w(t+s)\wedge w(t)$, whose integral negates after shifting $t \mapsto t - s$ by wedge antisymmetry). Because every perturbed block preserves the exit map identically, perturbed and baseline periodic starting states coincide and all block increments sum without cross terms to mean current
+\begin{equation}
+\frac{c}{2T}\sum_{i=1}^n N_i (e_i - o) \wedge Y_i = \frac{1}{2}\sum_{i=1}^n (e_i - o) \wedge \tilde{j}_i = \frac{1}{2}(\widetilde{J} - \widetilde{J}^T) = \widetilde{J}.
+\label{eq:alloc_sum}
+\end{equation}
+
+\emph{Exact palindromic purification:} Replace each of the $16n$ constant relaxed holds $(w,a)$ by a pure schedule $u(t) \in \{e_1,\dots,e_n\}$: partition $[0,a/2]$ into $n$ consecutive intervals $I_i$ of positive measure $(e^{-s} + e^{s-a})\,ds$ equal to $(1-\lambda)w_i$ (possible since $\int_0^{a/2}(e^{-s} + e^{s-a})\,ds = 1-\lambda$, explicitly invertible via a quadratic in $e^t$), assign pure mode $e_i$ on $I_i$, and reflect about $a/2$ onto $[a/2,a]$ (merging the two touching central pieces at $a/2$ leaves at most $2n-1$ pure holds). Both exponential moments satisfy $\int_0^a e^{-s} u(s)\,ds = \int_0^a e^{s-a} u(s)\,ds = (1-\lambda)w$, matching the exit state and incoming-state current identically. For the internal double integral $\iint_{0 \le s < t \le a} e^{s-t}(u(s)\wedge u(t))\,ds\,dt$, the reflection $(s,t) \mapsto (a-t,a-s)$ preserves domain and exponential kernel while reversing the wedge, forcing it to vanish identically. Applying this to all $16n$ relaxed holds realizes $J$ exactly in at most $16n(2n-1)$ pure holds.
+
+\emph{Hold-count lower bound:} Let $D = \binom{n-1}{2} = \dim \mathcal{C}_n$. For fixed $T$ and any fixed ordered list of $m$ integer modes, the mean-current map of durations is real-analytic on the $(m-1)$-dimensional positive simplex (denominator $1 - e^{-T}$ is constant). If $m - 1 < D$, its image has zero $D$-dimensional measure by local Lipschitz continuity on a countable compact cover; taking the finite union over all lists of length $\le m$ cannot cover any positive-radius ball, forcing $m \ge D + 1$. Continuous scalar levels in~\eqref{eq:norm_dest} yield parameter dimension at most $2m - 1$, forcing $2m - 1 \ge D$, i.e.\ $m \ge \lceil(D+1)/2\rceil = \Theta(n^2)$.
+
+\emph{Upper bound:} For every normalized destination control, $\sum_{i<j}|J_{ij}|$ is bounded above by the mean total jump rate $\le 1$. Partitioning $3k$ vertices ($k = \lfloor n/3 \rfloor$) into three disjoint blocks $A, B, C$ of size $k$ with unit current along all $3k^2$ directed edges $A \to B \to C \to A$ and zero elsewhere gives a circulation in $\mathcal{C}_n$ with unordered $\ell^1$ sum $3k^2$ and Frobenius norm $\sqrt{6}\,k$; scaling along this direction proves $r_n(T) \le \sqrt{6}/(3\lfloor n/3 \rfloor)$.
+\end{proof}
+
+\medskip\noindent
+\textbf{Compact exact inverse-design certificates for $K_3, K_4, K_5$.}
+Complementing Theorem~\ref{thm:palindromic}, for $n = 3,4,5$ at $T = 2\pi(n-2)$ we also certified compact reflected finite words of lengths $30, 40, 50$ realizing a clockwise ring current of weight $1/[200(n-2)n^3]$ per ring edge and zero on all non-ring chords. Each word pairs first-half duration perturbations $+P z$ with reflected second-half perturbations $-P z$ (preserving $T$ identically), where $z \in \mathbb{R}^D$ ($D = \binom{n-1}{2}$) parameterizes reduced duration shifts via a fixed linear map $P$ and $F(z) \in \mathbb{R}^D$ denotes the upper-triangle circulation residual relative to the target ring current. Enclosing $F(\text{center})$ and the box Jacobian $DF$ over the $\ell^\infty$-box of radius $r = 2^{-40}$ in rigorous arbitrary-precision interval arithmetic proves that $z \mapsto z - F(z)$ is contractive with inclusion factor $\max_i\{|F_i(\text{center})|/r + \sum_j \sup_{\text{box}}|\delta_{ij} - \partial_j F_i|\} < 3.14 \times 10^{-7}$ (specifically $2.39\times 10^{-7}$ for $n=3$, $3.1306\times 10^{-7}$ for $n=4$, and $1.01\times 10^{-7}$ for $n=5$).
+
+\section{Convergent $N$-Replica Empirical-Histogram LP Hierarchy}
+\label{sec:replica}
+
+Theorem~\ref{thm:converse} characterizes the affine hull of $\mathcal{K}$ and Theorem~\ref{thm:convex_brouwer} shows every point of $\relint(\mathcal{K})$ is realized, but neither computes the quantitative boundary of $\mathcal{K}$—the support function $h_{\mathcal{K}}(\ell) = \sup_{y \in \mathcal{K}} \ell \cdot y$ in each current direction $\ell \in \mathbb{R}^m$. Throughout this section we assume compact metric $U$ and continuous $(Q_u, C_u)$ on $n \ge 2$ states.
+
+\subsection{The $N$-Replica Histogram LP and Bernstein--Handelman Equivalence}
+
+For each integer $N \ge 1$, let $X_N = \{x \in \frac{1}{N}\mathbb{Z}_{\ge 0}^n : \sum_{i=1}^n x_i = 1\}$ be the finite grid of normalized histograms of $N$ copies of the $n$-state chain ($|X_N| = \binom{N+n-1}{n-1}$). Under shared-action feedback where a single mode $u$ drives all $N$ copies simultaneously, the induced generator on grid functions $\varphi: X_N \to \mathbb{R}$ is
+\begin{equation}
+L_u^{(N)} \varphi(x) = N \sum_{i \neq j} x_i k_{ij}(u)\left[\varphi\!\left(x + \frac{e_j - e_i}{N}\right) - \varphi(x)\right],
+\label{eq:LN_def}
+\end{equation}
+with zero-mass terms omitted. Define the $N$-th outer region $\mathcal{K}_N \subseteq \mathbb{R}^m$ as the set of all expectations $\int_{X_N \times U} C_u x\,d\mu(x,u)$ over probability measures $\mu$ on $X_N \times U$ satisfying the stationarity balance equations
+\begin{equation}
+\int_{X_N \times U} L_u^{(N)} \varphi(x)\,d\mu(x,u) = 0 \qquad \forall\,\varphi: X_N \to \mathbb{R}.
+\label{eq:LN_bal}
+\end{equation}
+By weak*-compactness and convexity of probability measures on $X_N \times U$, each $\mathcal{K}_N$ is compact and convex. For a finite alphabet $U$, evaluating $h_{\mathcal{K}_N}(\ell) = \sup_{y \in \mathcal{K}_N} \ell \cdot y$ is an ordinary finite linear program with $|U|\binom{N+n-1}{n-1}$ variables and $\binom{N+n-1}{n-1}$ independent constraints; its dual is
+\begin{equation}
+h_{\mathcal{K}_N}(\ell) = \min_{\varphi: X_N \to \mathbb{R}} \max_{x \in X_N,\, u \in U}\big[\ell \cdot (C_u x) + L_u^{(N)} \varphi(x)\big].
+\label{eq:LN_dual}
+\end{equation}
+For rational data $(Q_u,C_u)$, rational direction $\ell$, and rational potential $\varphi$, any feasible $\varphi$ yields an immediate rigorous outer bound $\max_{x,u}[\ell \cdot C_u x + L_u^{(N)}\varphi(x)] \ge h_{\mathcal{K}_N}(\ell) \ge h_{\mathcal{K}}(\ell)$ checkable in exact integer arithmetic without trusting any LP solver. For continuous $U$, a finite grid $U_0 \subset U$ still certifies a continuous-$U$ upper bound whenever every $u \in U$ has a grid neighbor $v \in U_0$ with $\|C_u - C_v\|_{1\to\mathrm{out}} \le \delta_C$ (the operator norm from $\ell^1(\mathbb{R}^n)$ to a chosen norm on $\mathbb{R}^m$, with dual norm $\|\cdot\|_*$) and $\max_i \sum_{j \neq i} |k_{ij}(u) - k_{ij}(v)| \le \delta_Q$, by adding $\|\ell\|_*\delta_C + N \delta_Q \max_{\mathrm{adj}\,x,x'} |\varphi(x') - \varphi(x)|$ to the grid maximum.
+
+\begin{proposition}[Exact Equivalence to Degree-$N$ Bernstein--Handelman Storage LPs]
+\label{prop:bernstein}
+For any grid potential $\varphi: X_N \to \mathbb{R}$, define its homogeneous degree-$N$ Bernstein polynomial on $\Delta_{n-1}$ by $H(p) = \mathbb{E}_{X \sim \Mult(N,p)/N}[\varphi(X)]$. Then for every fixed $u \in U$ and $p \in \Delta_{n-1}$,
+\begin{equation}
+\nabla H(p) \cdot (Q_u p) = \mathbb{E}_{X \sim \Mult(N,p)/N}\!\big[L_u^{(N)} \varphi(X)\big], \qquad \ell \cdot (C_u p) = \mathbb{E}\big[\ell \cdot (C_u X)\big].
+\label{eq:bernstein_id}
+\end{equation}
+Consequently, the storage-function residual $\lambda - \ell \cdot (C_u p) - \nabla H(p) \cdot (Q_u p)$ has degree-$N$ Bernstein coefficients identically equal to $\lambda - \ell \cdot (C_u x) - L_u^{(N)}\varphi(x)$ ($x \in X_N$), so the $N$-replica dual~\eqref{eq:LN_dual} coincides with the degree-$N$ simplex Handelman / Bernstein-positivity storage LP.
+\end{proposition}
+
+\begin{proof}
+Evolving $N$ independent copies under a fixed generator $Q_u$ preserves product laws with single-copy marginal $p(t)$ solving $p' = Q_u p$. Differentiating $\mathbb{E}[\varphi(X(t))] = H(p(t))$ at $t = 0$ via both the chain rule and the $N$-copy Kolmogorov backward equation yields~\eqref{eq:bernstein_id}. Linearity of expectation gives the output identity. Since degree-$N$ Bernstein basis polynomials are nonnegative and span all polynomials of degree $\le N$ on $\Delta_{n-1}$ (via homogenization by $(\sum p_i)^k$), coefficient nonnegativity coincides with the elementary simplex Handelman cone.
+\end{proof}
+
+\subsection{Exact Nesting and Uniform $O(1/\sqrt{N})$ Hausdorff Convergence}
+\label{sec:replica_conv}
+
+Let $R = \max_{u,i}(-Q_u)_{ii}$, $M = \max_u \|C_u\|_{1\to\mathrm{out}}$, and let $\theta \in [0,1)$ bound the uniform $\ell^1$ contraction coefficient on mass-zero vectors of every controlled propagator over a fixed time block $\tau > 0$. Explicitly, by compactness and irreducibility, $\eta = \min_{u,\,\emptyset \neq S \subsetneq [n]} \sum_{i \in S,\,j \notin S} k_{ij}(u) > 0$. Splitting $\tau$ into $n-1$ subintervals of length $h = \tau/(n-1)$: if a subset $S$ of $m$ states each has mass $\ge \alpha$ at the start of a subinterval, then every $i \in S$ retains $p_i(t) \ge \alpha e^{-Rt}$ on $[0,h]$, while the exterior mass $W_S(t) = \sum_{j \notin S} p_j(t)$ obeys $W_S'(t) + R W_S(t) \ge \alpha e^{-Rt}\eta \implies W_S(h) \ge \alpha e^{-Rh}\eta h$, so at least one new state $j \notin S$ attains mass $\ge \alpha e^{-Rh}\eta h/n$. Inducting $n-1$ times yields the uniform entrywise lower bound $\varepsilon = e^{-R\tau}\min(1, \eta h/n)^{n-1}$ on every transition probability; subtracting the identical column $\varepsilon \mathbf{1}$ from each column gives uniform $\ell^1$ contraction $\theta = 1 - n\varepsilon < 1$ (persisting under convex averaging of generators).
+
+\begin{theorem}[Exact Nesting and Uniform $O(1/\sqrt{N})$ Hausdorff Convergence]
+\label{thm:replica_conv}
+For every $N \ge 1$,
+\begin{equation}
+\mathcal{K} \subseteq \mathcal{K}_{N+1} \subseteq \mathcal{K}_N, \qquad d_H(\mathcal{K}_N, \mathcal{K}) \le \frac{M(1 + 2R\tau)\sqrt{2nR\tau}}{(1 - \theta)\,\sqrt{N}}.
+\label{eq:hausdorff}
+\end{equation}
+In particular, $\mathcal{K} = \bigcap_{N=1}^\infty \mathcal{K}_N$.
+\end{theorem}
+
+\begin{proof}
+\emph{Inclusion ($\mathcal{K} \subseteq \mathcal{K}_N$):} Given a periodic word with periodic distribution $p(t)$, run $N$ independent copies under the same open-loop protocol and average the joint law of $(X(t),u(t))$ over one period. Periodicity implies~\eqref{eq:LN_bal} and $\mathbb{E}[X(t)] = p(t)$ preserves the mean output. Since $\mathcal{K}_N$ is closed, $\mathcal{K} = \overline{\mathcal{A}} \subseteq \mathcal{K}_N$.
+
+\emph{Nesting ($\mathcal{K}_{N+1} \subseteq \mathcal{K}_N$):} Let $P$ be the Markov kernel from $X_{N+1}$ to $X_N$ deleting one of the $N+1$ copies uniformly at random: $x \mapsto \frac{(N+1)x - e_k}{N}$ with probability $x_k$. Then $(P\id)(x) = \sum_k x_k \frac{(N+1)x - e_k}{N} = x$. Lifting to $N+1$ labeled independent copies at fixed $u$, the evolution of any $N$-subset is unaffected by the ignored label; averaging over the ignored label proves the exact intertwining $L_u^{(N+1)}(P\varphi) = P(L_u^{(N)}\varphi)$ for every $u \in U$ and $\varphi: X_N \to \mathbb{R}$. Pushing any feasible measure $\mu$ on $X_{N+1} \times U$ forward via $P \otimes \id_U$ yields a feasible measure on $X_N \times U$ with identical mean output, requiring zero independence assumption on $\mu$.
+
+\emph{Hausdorff error bound:} Take any feasible $\mu$ on $X_N \times U$ and disintegrate $\mu(dx,du) = \nu(dx)\mu_x(du)$ (choosing arbitrarily on $\nu$-null states). On $X_N$, run the stationary continuous-time Markov chain $X(t)$ with averaged generator $\int L_u^{(N)}\,d\mu_x(u)$ and invariant distribution $\nu$ (invariant by~\eqref{eq:LN_bal}). Define $Q(t) = \int Q_u\,d\mu_{X(t^-)}(u)$ and $C(t) = \int C_u\,d\mu_{X(t^-)}(u)$, so $\mathbb{E}[C(t)X(t)] = \int C_u x\,d\mu$.
+
+Under the stationary law of $X$, on any block $[s, s+\tau]$ the compensated jump process
+\begin{equation}
+Z(t) = X(t) - X(s) - \int_s^t Q(a) X(a)\,da
+\label{eq:martingale}
+\end{equation}
+is a zero-mean martingale. Each jump changes two coordinates by $\pm 1/N$ (squared Euclidean norm $2/N^2$) at total rate $\le N R$, so $\mathbb{E}\|Z(t)\|_2^2 \le 2R(t-s)/N$ and hence $\mathbb{E}\|Z(t)\|_1 \le \sqrt{2nR\tau/N}$. Pathwise along each realized history $(Q(t),C(t))$ on $[0,T]$ (without conditioning the martingale), solve the deterministic ODE $p'(t) = Q(t)p(t)$ from any fixed $p(0) \in \Delta_{n-1}$. Because $Y(t) = X(t) - p(t) - Z(t)$ is absolutely continuous with $Y'(t) = Q(t)Y(t) + Q(t)Z(t)$ a.e., purely pathwise variation of constants gives
+\begin{equation}
+X(t) - p(t) = \Phi(t,s)(X(s) - p(s)) + Z(t) + \int_s^t \Phi(t,a) Q(a) Z(a)\,da,
+\label{eq:voc}
+\end{equation}
+where $\Phi(t,a)$ is the deterministic propagator. Using $\|\Phi(t,a)\|_1 = 1$, $\|Q(a)\|_1 \le 2R$, and uniform $\ell^1$ contraction $\theta$ over length $\tau$, taking expectations under the original law and iterating over the $\lfloor t/\tau \rfloor$ full $\tau$-blocks starting at $t_0 = t - \lfloor t/\tau \rfloor\tau$ (where $\|X(t_0) - p(t_0)\|_1 \le 2$) yields
+\begin{equation}
+\mathbb{E}\|X(t) - p(t)\|_1 \le 2\theta^{\lfloor t/\tau \rfloor} + \frac{(1 + 2R\tau)\sqrt{2nR\tau}}{(1-\theta)\,\sqrt{N}}.
+\label{eq:l1_bound}
+\end{equation}
+Almost surely $X(t)$ has finitely many jumps on $[0,T]$, so $(Q(t),C(t))$ is piecewise constant. Periodizing $(Q,C)$ on $[0,T]$ replaces $p(0)$ by its unique $T$-periodic state $p_{\mathrm{per}}(0)$, altering the time-averaged output by at most $2M\tau/[(1-\theta)T]$. Each constant averaged pair $(Q,C) \in \conv\{(Q_u,C_u)\}$ is a finite convex combination; replacing each hold by rapid proportional micro-cycles matches the augmented propagator for $(p',z') = (Qp,Cp)$ to first order on every small cell, so strict positivity gives convergence to the averaged-control periodic output, which therefore lies in $\mathcal{K} = \overline{\mathcal{A}}$. By convexity and closedness of $\mathcal{K}$, its expectation over the jump history belongs to $\mathcal{K}$. Integrating~\eqref{eq:l1_bound} over $[0,T]$, multiplying by $M$, and sending $T \to \infty$ proves~\eqref{eq:hausdorff}.
+\end{proof}
+
+\subsection{Sharpness of the $O(1/\sqrt{N})$ Rate}
+
+\begin{theorem}[Sharp $O(1/\sqrt{N})$ Worst-Case Rate]
+\label{thm:sharp_sqrtN}
+\leavevmode
+\begin{enumerate}
+\item \emph{(Reversible simple triangle)} On a three-state triangle with symmetric rates $k_{13}=k_{31}=k_{23}=k_{32}=1$ and $k_{12}=k_{21}=r \in \{1/2,3/2\}$, every open-loop periodic current is identically zero ($\mathcal{K}=\{0\}$), yet for every $N \ge 1$ the $N$-replica LP achieves edge-$12$ current at least $1/(48\sqrt{20N})$.
+\item \emph{(Persistence after affine-hull intersection)} On a two-state network with two distinguishable parallel channels, settings $1$ and $2$ have action-independent total rates $(k_{12},k_{21})=(1,1)$ with measured channel fraction $s \in \{1/4,3/4\}$, and setting $3$ obeys detailed balance with total rates $(3/2,1/2)$ and fraction $s = 1/4$: the exact affine hull is all of $\mathbb{R}$, every open-loop periodic protocol satisfies $J \le 0$ ($\sup_{\mathcal{K}} J = 0$), yet for every even $N \ge 2$ the $N$-replica LP satisfies
+\begin{equation}
+h_{\mathcal{K}_N}(+1) \ge \frac{1}{4 \cdot 2^N}\binom{N}{N/2} \sim \frac{1}{2\sqrt{2\pi N}}.
+\label{eq:parallel_sharp}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) On the triangle, equilibrium is uniform at both settings, so $\mathcal{K} = \{0\}$. In the $N$-replica chain, choose feedback $r = 3/2$ if $D = x_1 - x_2 \ge 0$ and $r = 1/2$ otherwise. With $a = 1 + 2r \in [2,4]$ and $B_0 = (4r+1)(x_1+x_2) + 2x_3 \in [2,7]$, direct generator evaluation yields $L D = -a D$ and $L D^2 = -2a D^2 + B_0/N$. Taking stationary expectations gives $\frac{1}{4N} \le \mathbb{E}[D^2] \le \frac{7}{4N}$. Since $a D = 3D + |D|$ and $r D = D + |D|/2$, $\mathbb{E}[aD] = 0$ yields mean edge-$12$ current $\mathbb{E}[rD] = \frac{1}{6}\mathbb{E}|D|$. Expanding $L D^4$ with $|\Delta D| \le 2/N$ gives $L D^4 \le -8 D^4 + 42 D^2/N + 56/N^2 + 28/N^3$, whence $8\mathbb{E}[D^4] \le (73.5 + 56 + 28)/N^2 < 160/N^2$ and $\mathbb{E}[D^4] \le 20/N^2$. By H\"older's inequality, $\mathbb{E}[D^2] \le (\mathbb{E}|D|)^{2/3}(\mathbb{E}[D^4])^{1/3}$, giving $\mathbb{E}|D| \ge (\mathbb{E}[D^2])^{3/2}/(\mathbb{E}[D^4])^{1/2} \ge 1/(8\sqrt{20N})$ and edge current $\ge 1/(48\sqrt{20N})$.
+
+(2) Every setting obeys detailed balance with equilibrium $p_1 \in \{1/4,1/2\}$, so every periodic trajectory stays in $p_1(t) \in [1/4,1/2]$. Subtracting $1/4$ of the total net current $j_{\mathrm{tot}} = -p_1'$ (whose period average vanishes) leaves $(s - 1/4)(k_{12}p_1 - k_{21}p_2)$, which vanishes on settings $1$ and $3$ ($s=1/4$) and equals $\frac{1}{2}(2p_1 - 1) \le 0$ on setting $2$ ($s=3/4$). Hence $J \le 0$ for every open-loop protocol, while alternating settings $2$ and $3$ yields strictly negative $J$, so $\aff(\mathcal{K}) = \mathbb{R}$. Restricting the $N$-replica LP to the first two settings gives an action-independent symmetric birth--death chain on $X_N$ with unique $\Bin(N,1/2)/N$ invariant law; choosing $s = 3/4$ when $2X_1 - 1 \ge 0$ and $1/4$ otherwise achieves exact mean current $\frac{1}{4}\mathbb{E}|2X_1 - 1| = \binom{N}{N/2}/(4\cdot 2^N)$ for even $N$ via the telescoping identity $(2k-N)\binom{N}{k} = N[\binom{N-1}{k-1} - \binom{N-1}{k}]$.
+\end{proof}
+
+\subsection{Certified Exact-Integer Replica-LP Enclosures}
+
+Table~\ref{tab:replica_lp} reports 30 exact-integer replica-LP dual upper bounds independently verified in exact integer arithmetic (up to $58{,}905$ histogram states and $294{,}525$ state-action inequalities for the $K_5$ ring at $N=32$), together with validated interval-arithmetic periodic inner lower bounds. For the parallel two-channel benchmark, the numerical LP fixture restricts to the first two settings of Theorem~\ref{thm:sharp_sqrtN}(2) (where $\mathcal{K} = \{0\}$ and~\eqref{eq:parallel_sharp} holds with equality), while adding the third setting in Theorem~\ref{thm:sharp_sqrtN}(2) extends sharpness to an affine-hull-full family ($\aff(\mathcal{K}) = \mathbb{R}$, $\sup_{\mathcal{K}} J = 0$). Figure~\ref{fig:replica_conv} visualizes both the monotone outer convergence toward certified inner bounds and the sharp $\Theta(1/\sqrt{N})$ worst-case scaling.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\textbf{Objective (Finite Alphabet)} & $N{=}2$ & $N{=}4$ & $N{=}8$ & $N{=}16$ & $N{=}32$ \textbf{UB} & \textbf{Cert.\ LB} & \textbf{LB/UB} \\
+\midrule
+$K_4$ ring ($\sum_{i=1}^4 j_{i,i+1}$, $u{\in}\{1,\dots,4\}$) & $0.646504$ & $0.483032$ & $0.426898$ & $0.397527$ & $\mathbf{0.381820}$ & $\mathbf{0.36595139}$ & $95.84\%$ \\
+$K_5$ ring ($\sum_{i=1}^5 j_{i,i+1}$, $u{\in}\{1,\dots,5\}$) & $0.651471$ & $0.502489$ & $0.443915$ & $0.415275$ & $\mathbf{0.401036}$ & $\mathbf{0.38588889}$ & $96.22\%$ \\
+Parallel 2-channel (2-setting, $\mathcal{K}{=}\{0\}$) & $0.125$ & $0.09375$ & $0.068360$ & $0.049096$ & $\mathbf{0.034988}$ & $0$ (exact) & --- \\
+Reversible triangle ($\mathcal{K}{=}\{0\}$) & $0.081727$ & $0.057564$ & $0.040344$ & $0.028239$ & $\mathbf{0.019939}$ & $0$ (exact) & --- \\
+Catalyst downhill ($K{=}100,b{=}0.01$) & $0.276191$ & $0.218706$ & $0.184925$ & $0.165866$ & $\mathbf{0.156497}$ & $\mathbf{0.14666527}$ & $93.72\%$ \\
+Catalyst uphill ($K{=}10^4,b{=}2$) & $0.169157$ & $0.132211$ & $0.094746$ & $0.066814$ & $\mathbf{0.051294}$ & $\mathbf{0.03014758}$ & $58.77\%$ \\
+\bottomrule
+\end{tabular}
+\vspace{5pt}
+\caption{Outward-rounded exact-integer $N$-replica LP upper bounds versus strictly downward-rounded validated interval-arithmetic periodic inner lower bounds. The parallel 2-channel fixture uses the first two settings of Theorem~\ref{thm:sharp_sqrtN}(2) ($\mathcal{K}=\{0\}$). For the two catalytic rows ($R=100$ downhill, $R=10^3$ uphill), the finite LP alphabets use the two endpoints $q \in \{1,R\}$; for the uphill row, the all-waveform Bellman upper bound of \S\ref{sec:catalysis} tightens the ceiling further to $0.030855$ ($>97.70\%$ attained).}
+\label{tab:replica_lp}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=lp_top,
+  width=0.88\textwidth,
+  height=4.6cm,
+  xmode=log,
+  log basis x=2,
+  xmin=1.8, xmax=38,
+  ymin=0.10, ymax=0.88,
+  xtick={2,4,8,16,32},
+  xticklabels={$2$,$4$,$8$,$16$,$32$},
+  ylabel={Certified bound $h_{\mathcal{K}_N}$},
+  grid=both,
+  major grid style={gray!22},
+  legend pos=north east,
+  legend style={font=\scriptsize, cells={anchor=west}, fill=white, fill opacity=0.92},
+  title style={font=\bfseries\small, at={(0.0,1.02)}, anchor=south west},
+  title={(a) Monotone $N$-replica LP outer bounds vs.\ certified inner bounds (dashed)}
+]
+  \addplot[thick, ruledRed, mark=square*, mark size=2pt] coordinates
+    {(2,0.651471) (4,0.502489) (8,0.443915) (16,0.415275) (32,0.401036)};
+  \addlegendentry{$K_5$ ring LP UB ($96.22\%$ at $N{=}32$)}
+  \addplot[thick, curveBlue, mark=*, mark size=2pt] coordinates
+    {(2,0.646504) (4,0.483032) (8,0.426898) (16,0.397527) (32,0.381820)};
+  \addlegendentry{$K_4$ ring LP UB ($95.84\%$ at $N{=}32$)}
+  \addplot[thick, provedGreen, mark=triangle*, mark size=2.3pt] coordinates
+    {(2,0.276191) (4,0.218706) (8,0.184925) (16,0.165866) (32,0.156497)};
+  \addlegendentry{Catalyst downhill LP UB ($93.72\%$)}
+
+  \addplot[dashed, thick, ruledRed!75!black, domain=1.8:38, samples=2] {0.385889};
+  \addplot[dashed, thick, curveBlue!75!black, domain=1.8:38, samples=2] {0.365951};
+  \addplot[dashed, thick, provedGreen!85!black, domain=1.8:38, samples=2] {0.146665};
+\end{axis}
+
+\begin{axis}[
+  name=lp_bot,
+  at={(lp_top.below south west)},
+  anchor=above north west,
+  yshift=-0.60cm,
+  width=0.88\textwidth,
+  height=4.4cm,
+  xmode=log,
+  ymode=log,
+  log basis x=2,
+  xmin=1.8, xmax=38,
+  ymin=0.014, ymax=0.52,
+  xtick={2,4,8,16,32},
+  xticklabels={$2$,$4$,$8$,$16$,$32$},
+  ytick={0.02,0.05,0.1,0.2,0.4},
+  yticklabels={$0.02$,$0.05$,$0.10$,$0.20$,$0.40$},
+  xlabel={Replica count $N$ (log scale)},
+  ylabel={Outer gap $h_{\mathcal{K}_N}$ ($\mathcal{K}=\{0\}$)},
+  grid=both,
+  major grid style={gray!22},
+  legend pos=north east,
+  legend style={font=\scriptsize, cells={anchor=west}, fill=white, fill opacity=0.92},
+  title style={font=\bfseries\small, at={(0.0,1.02)}, anchor=south west},
+  title={(b) Sharp $\Theta(1/\sqrt{N})$ decay on two-setting parallel \& triangle benchmarks}
+]
+  \addplot[thick, curveBlue, mark=*, mark size=2.2pt] coordinates
+    {(2,0.125) (4,0.09375) (8,0.068360) (16,0.049096) (32,0.034988)};
+  \addlegendentry{Parallel 2-channel (2-setting) exact LP}
+  \addplot[dashed, thick, black!75, domain=2:32, samples=30] {0.199471/sqrt(x)};
+  \addlegendentry{Asymptotic $(2\sqrt{2\pi N})^{-1}$}
+  \addplot[thick, provedGreen, mark=diamond*, mark size=2.4pt] coordinates
+    {(2,0.081727) (4,0.057564) (8,0.040344) (16,0.028239) (32,0.019939)};
+  \addlegendentry{Reversible triangle LP ($\approx 0.113/\sqrt{N}$)}
+\end{axis}
+\end{tikzpicture}
+\caption{Certified exact-integer $N$-replica LP outer hierarchy (Table~\ref{tab:replica_lp}). \emph{Top:} Monotone decrease of $h_{\mathcal{K}_N}$ across $N = 2,4,8,16,32$ toward validated interval-arithmetic periodic inner lower bounds (matching-color horizontal dashed lines). \emph{Bottom:} Log--log verification of the sharp $\Theta(1/\sqrt{N})$ rate on the two-setting parallel and reversible-triangle $\mathcal{K}=\{0\}$ benchmarks (Theorem~\ref{thm:sharp_sqrtN}).}
+\label{fig:replica_conv}
+\end{figure}
+
+\FloatBarrier
+
+\section{All-Waveform Dynamic Sabatier Limit and Unbounded $\Theta(K)$ Separation}
+\label{sec:catalysis}
+
+\subsection{Canonical Bidirectional Two-Intermediate Catalytic Cycle}
+
+Consider the canonical three-state catalytic cycle $\mathrm{V} \leftrightarrow \mathrm{A}^* \leftrightarrow \mathrm{B}^* \leftrightarrow \mathrm{V}$ in dimensionless time units where reactant $\mathrm{A}$ adsorption has rate $1$ and product $\mathrm{B}$ re-adsorption has rate $b \ge 0$ (bidirectional for $b > 0$; irreversible product sink at $b = 0$). Denote surface coverages by $x = \theta_{\mathrm{A}^*}$, $y = \theta_{\mathrm{B}^*}$, and vacancy $v = 1 - x - y \ge 0$. Under bounded nonnegative measurable periodic rates $(d,e,f,g)$ satisfying the high-contrast structural constraint $f, e \le 1$ and $d \ge K e$ ($K > 0$, reflecting faster $\mathrm{A}^*$ than $\mathrm{B}^*$ desorption at weak binding):
+\begin{equation}
+\begin{aligned}
+x' &= v - (d + f)x + gy, \qquad y' = bv + fx - (e + g)y, \\
+J &= \mean(ey - bv) = \mean(fx - gy) = \mean(v - dx).
+\end{aligned}
+\label{eq:cat_ode}
+\end{equation}
+Let $r = 1 + b$, $Q(t) = 1 - e^{-t}$, $c(t) = \frac{b}{r}(1 - e^{-rt})$, $L(t) = \int_0^t e^{-rs} Q(t-s)\,ds$, and $P(t) = c(t) + L(t)$ (explicitly $P(t) = 1 - e^{-rt} - (e^{-t} - e^{-rt})/b$ for $b > 0$, and $P(t) = L(t) = 1 - (1+t)e^{-t}$ for $b = 0$). Define the elementary two-variable maximum
+\begin{equation}
+\rho(b) = \max_{t, s > 0} \frac{L(t)\,(1 - e^{-rs})}{r\,\big[1 - (1 - P(t))e^{-rs}\big]\,(t + s)}.
+\label{eq:rho_b}
+\end{equation}
+Since $L(t) \le t^2/2$ near $t = 0$, $L(t) \le Q(t)/r < t$, and $(1 - e^{-rs})/[1 - (1 - P)e^{-rs}] \le 1$, the ratio vanishes on the axes and at infinity and attains its positive maximum $\rho(b) \in (0, 1/r)$ at an interior point $(t^*, s^*)$.
+
+\begin{theorem}[Sharp Fast-Switching Cap and Global All-Waveform Bellman Bound]
+\label{thm:bellman}
+For every periodic solution of~\eqref{eq:cat_ode} under bounded nonnegative measurable rates satisfying $f, e \le 1$ and $d \ge K e$ (and likewise for long-run averages):
+\begin{enumerate}
+\item \emph{(All fast-switching mixtures)} Every stationary state of every rate vector in the closed convex hull of allowed rate vectors (capturing every shrinking-period $T \to 0$ limit under a common finite rate bound with $K$ held fixed) obeys
+\begin{equation}
+J_{\mathrm{fast}} \le \frac{1}{2 + bK + 2\sqrt{(1 + b)K}}.
+\label{eq:fast_cap}
+\end{equation}
+\item \emph{(All measurable waveforms and all periods $T > 0$)} Every periodic protocol satisfies
+\begin{equation}
+J \le \rho(b) + \frac{1 + b + \max(1,b)\big(1 + \min(2/\rho(b),\, 1/b)\big)}{K},
+\label{eq:bellman_cap}
+\end{equation}
+interpreting $1/b = +\infty$ at $b = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part 1 (Fast cap):} For any rate vector in the closed convex hull with $J > 0$, stationary balance gives $x \ge fx = J + gy \ge J$, $v = J + dx \ge (1 + Ke)J$, and $y = (J + bv)/e \ge [(1+b)/e + bK]J$. Summing $1 = x + v + y \ge [2 + bK + Ke + (1+b)/e]J$ and applying AM--GM, $Ke + (1+b)/e \ge 2\sqrt{(1+b)K}$, yields~\eqref{eq:fast_cap}. (At fixed $K$ and a common finite rate bound, the coverage excursion over one period is $O(T)$, so integrated balance gives stationary balance for any subsequential limit in the closed convex hull.)
+
+\emph{Part 2 (All-waveform Bellman proof):} In the ideal strong hold ($d = e = g = 0$, $f = 1$), starting from $(x,y)$ gives $v(t) = v e^{-rt}$, $z(t) = y(t) = y + vP(t) + xQ(t)$, and integrated net gas output $-v c(t)$. In the singular limiting weak stroke ($e = 1$, $d \to \infty$), residual $\mathrm{A}^*$ coverage is projected instantaneously to $x = 0$ without producing $\mathrm{B}^*$, and thereafter $x \equiv 0$ while $y' = -D(y)$ with $D(y) = ry - b$; returning from $z$ to $y > b/r$ takes time $s = \frac{1}{r}\ln(D(z)/D(y))$ with net cycle output $(1-y)L(t)$ and $1-y = (1-e^{-rs})/[r(1-(1-P)e^{-rs})]$, explaining~\eqref{eq:rho_b}.
+
+Define $h(0) = 0$ and piecewise
+\begin{equation}
+h'(y) = \begin{cases} 0, & D(y) \le \rho(b), \\ 1 - \dfrac{\rho(b)}{D(y)}, & D(y) > \rho(b). \end{cases}
+\label{eq:h_prime}
+\end{equation}
+Since $D(y) = ry - b$ is strictly increasing with $D(1) = 1 > \rho(b) > 0$, $h'$ is continuous, nondecreasing, takes values in $[0,1)$, and obeys $D(y)(1 - h'(y)) \le \rho(b)$ on $[0,1]$ (with equality when $D(y) > \rho(b)$). Hence $h$ is $C^1$, convex, nondecreasing, and $1$-Lipschitz. We claim that for all $y \in [0,1]$ and $t \ge 0$,
+\begin{equation}
+h\big(y + (1-y)P(t)\big) - (1-y)c(t) - \rho(b) t \le h(y).
+\label{eq:h_ineq}
+\end{equation}
+When $D(y) \ge \rho(b)$, $z = y + (1-y)P(t) \ge y$ gives $h(z) - h(y) = z - y - \rho(b) s$, reducing~\eqref{eq:h_ineq} to $(1-y)L(t) - \rho(b)(t+s) \le 0$, which holds by~\eqref{eq:rho_b}. When $D(y) < \rho(b)$, $h(y) = 0$ and the left-hand side has $y$-derivative $h'(z)(1-P) + c \ge 0$, so its value is bounded by the threshold $D(y) = \rho(b)$; the endpoint $y = 1$ holds directly.
+
+Set $M_b = \max(1,b)$, $C_b = 1 + \min(2/\rho(b), 1/b)$, $\Lambda = \rho(b) + M_b C_b/K$, and define on $\Delta_2$ the Bellman envelope
+\begin{equation}
+H(x,y) = \max_{t \ge 0}\big[h(y + vP(t) + xQ(t)) - v c(t) - \Lambda t\big].
+\label{eq:bellman_env}
+\end{equation}
+Since $H(x,y) \ge h(y) \ge 0$ and $h(z) - vc(t) \le 1$, active maximizers lie in $[0, 1/\Lambda]$. Each branch $f_t(x,y)$ is $C^1$ with uniformly bounded partials
+\begin{equation}
+X = \partial_x f_t = h'(z)(Q - L) + (1 - h'(z))c \ge 0, \qquad Y = \partial_y f_t = h'(z)(1 - P) + c,
+\label{eq:partials}
+\end{equation}
+satisfying $0 \le Y - X = h'(z)e^{-t}$ and $Y \le 1 - L \le 1$ (since $L(t) \le Q(t)/r \le Q(t)$). Thus $H$ is globally Lipschitz on $\Delta_2$, so $t \mapsto H(x(t),y(t))$ is absolutely continuous, and at almost every time its derivative equals $X x' + Y y'$ for \emph{any} active maximizer $t$ (by comparing two-sided derivatives against the touching lower branch $f_t$, needing no measurable selector).
+
+\emph{Strong inequality:} Prepending an ideal strong hold of duration $\delta > 0$ to an active branch $t$ is feasible in~\eqref{eq:bellman_env}; by the semigroup property and gas-penalty additivity $v c(\delta + t) = v c(\delta) + v(\delta) c(t)$, right-differentiating at $\delta = 0$ yields
+\begin{equation}
+S \equiv v[X - b(1-Y)] + x(Y - X) \le \Lambda.
+\label{eq:strong_ineq}
+\end{equation}
+
+\emph{Weak inequality:} Define $W_{\mathrm{wk}} \equiv v[X - b(1-Y)] + y(1-Y) - KxX = (v - Kx)X + [D(y) + bx](1-Y)$. If $D(y) \le 0$, then $D(y)(1-Y) \le 0 \le \rho(b)$. If $D(y) > 0$, then $D(y) \le 1$, $z \ge y$, and $h'(y) - Y \le h'(z)P - c \le h'(z)L$. For an active $t > 0$, first-order optimality of $f_t$ in $t$ gives $\Lambda = h'(z)x(t) - (1-h'(z))bv(t) \le x(t) \le (x+vt)e^{-t} \le (1+t)e^{-t}$. Since $L \le \min(t,1)$ and $Q - L \ge t e^{-t}$ (by comparison with $b = 0$), we obtain
+\begin{equation}
+\frac{L}{Q - L} \le \frac{\min(t,1)}{t e^{-t}} \le \frac{\min(1+t, 1+1/t)}{\Lambda} \le \frac{2}{\Lambda} \le \frac{2}{\rho(b)},
+\label{eq:L_ratio}
+\end{equation}
+while $L(t) \le Q(t)/r$ gives $L/(Q-L) \le 1/b$ for $b > 0$. Hence $h'(z)L \le (C_b - 1)X$ (trivially true at $t=0$), yielding $W_{\mathrm{wk}} \le \rho(b) + bx + (C_b - Kx)X$. Moreover, for any active $t > 0$, comparing~\eqref{eq:bellman_env} at $(x,y)$ against~\eqref{eq:h_ineq} at $(0,y)$ gives $(\Lambda - \rho(b))t \le x[(Q-P)_+ + c] \le x\max(Q,c) \le x M_b t$, so $Kx \ge C_b$; at $t=0$, $X = 0$. In either case $(C_b - Kx)X \le 0$, so $W_{\mathrm{wk}} \le \rho(b) + bx$.
+
+\emph{Combination:} Expanding $ey - bv + Xx' + Yy'$ for arbitrary admissible rates with $f,e \le 1$, $d \ge Ke$, $g \ge 0$, and $0 \le Y - X \le 1$ gives
+\begin{equation}
+ey - bv + \frac{dH}{dt} \le (1-e)S + e W_{\mathrm{wk}} + (f+e-1)x(Y-X) - gy(Y-X) \le \Lambda + (1+b)ex.
+\label{eq:comb_ineq}
+\end{equation}
+For $J \ge 0$, $\mean(ex) \le \mean(dx)/K = (\mean(v) - J)/K \le 1/K$. Integrating~\eqref{eq:comb_ineq} over one period proves~\eqref{eq:bellman_cap}.
+\end{proof}
+
+\subsection{Simultaneous Sharpness and Unbounded $\Theta(K)$ Uphill Separation}
+
+\begin{theorem}[Simultaneous Sharpness and Unbounded $\Theta(K)$ Separation]
+\label{thm:bep}
+For $K \to \infty$ and scalar control $q \in [1,R]$ with $R = K$, define the bidirectional locally detailed-balanced BEP/LSR rates (binding-energy scaling slope ratio $\gamma = 2$, symmetric BEP slope $\alpha = 1/2$, constant microscopic-reversibility affinity $\ln(1/b)$ for $b > 0$, global detailed balance at $b = 1$, irreversible product sink at $b = 0$):
+\begin{equation}
+d = \frac{K}{q^2}, \qquad e = q^{-4}, \qquad f = \frac{q}{R}, \qquad g = \frac{1}{KRq} \qquad (fe = dg).
+\label{eq:bep_rates}
+\end{equation}
+Then:
+\begin{enumerate}
+\item A single two-stroke square wave switching between $q = R$ (duration $t^*$) and $q = 1$ (duration $s^*$) attains $J_{\mathrm{dyn}} = \rho(b) + O(1/K)$, proving global asymptotic optimality of a two-stroke cycle over all measurable bounded periodic waveforms and all periods.
+\item Mixing $q = 1$ with weight $\sqrt{(1+b)/K}$ and $q = R$ otherwise (for $K > 1 + b$) achieves asymptotic equality in the fast-switching cap~\eqref{eq:fast_cap}.
+\item Hence the finite-over-fast separation ratio grows unboundedly as $\sim 2\rho(0)\sqrt{K}$ for $b = 0$ and linearly as $\sim b\rho(b)K$ for every fixed $b > 0$—including the endergonic uphill-pumping regime $b > 1$ against the chemical potential gradient.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At $q = R = K$, the generator converges to the ideal strong generator with $O(1/K)$ perturbations; at $q = 1$, $x' \le 1 + g - Kx$ yields $x(s^*) \le e^{-Ks^*} + (1+g)/K = O(1/K)$ and $\int_0^{s^*} x\,dt = O(1/K)$, closing the two-coordinate return map and giving $y(s^*) = b/r + (y(0) - b/r)e^{-rs^*} + O(1/K)$. Since the limiting scalar return map in $y$ has slope $(1 - P(t^*))e^{-rs^*} < 1$, the periodic turnover converges to $\rho(b)$ with $O(1/K)$ error. For the fast lower bound, substituting $\bar{e} \sim \sqrt{(1+b)/K}$, $\bar{d} \sim \sqrt{(1+b)K}$, $\bar{f} \to 1$, and $\bar{g} = O(K^{-5/2})$ into the exact stationary flux $J = (fe - bdg)/[de + dg + fe + (g+e+f) + b(g+d+f)]$ matches~\eqref{eq:fast_cap} asymptotically for both $b = 0$ and fixed $b > 0$.
+\end{proof}
+
+\subsection{Rigorous $\rho(b)$ Brackets and Validated Uphill Certifications}
+
+Writing the net cycle output in~\eqref{eq:rho_b} as $L(t)(1-w)/[r(1 - w + wP(t))]$ with $w = e^{-rs}$: for fixed $s$, $L'(t)/c'(t) = (e^{bt} - 1)/b^2$ is increasing in $t$, so $L/c$, $L/P$, and $L$ all increase in $t$; for fixed $t$, the $w$-derivative is nonpositive, so the numerator increases in both $t$ and $s$. Exhaustive 2D rectangle subdivision over $[0,64]^2$ in rigorous interval arithmetic (using $L(t) \le t^2/2$ near $t=0$ and cycle output $\le 1$, duration $\ge 64$ outside $[0,64]^2$) certifies:
+\begin{align*}
+0.1465815 &< \rho(0.01) < 0.14659 \quad (509{,}895\text{ boxes}), \\
+0.0554080 &< \rho(1) < 0.055414 \quad (228{,}303\text{ boxes}), \\
+0.03025195 &< \rho(2) < 0.030255 \quad (232{,}817\text{ boxes}).
+\end{align*}
+Table~\ref{tab:uphill} reports outward-safe arbitrary-precision interval certifications along the finite-range benchmark path $R = 10\sqrt{K}$ (where strong-stroke $d = K/R^2 = 1/100$ remains finite and positivity of the finite fast optimum follows because a 50/50 endpoint mixture has $\bar{f}\bar{e} \ge 1/4 > b/R \ge b\bar{d}\bar{g}$). At $K = 10^4$, $R = 10^3$, $b = 2$ (pumping uphill against a $\ln 2$ chemical affinity), the explicit two-stroke protocol with strong/weak durations $1.4590186684811037$ and $0.6291844596459149$ achieves $J \approx 0.0301475856756$ (external work rate $W \approx 3.555468625894$, defined in \S\ref{sec:benchmarks}), exceeding every fast-switching mixture by $>613.455\times$ and attaining $>97.70\%$ of the universal all-waveform cap $0.030855$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+$(K, R, b)$ & \textbf{Regime} & \textbf{Fast Cap~\eqref{eq:fast_cap}} & \textbf{Cert.\ Lower $J$} & \textbf{$J/J_{\mathrm{fast}}$} & \textbf{Bellman~\eqref{eq:bellman_cap}} & \textbf{\% Cap} \\
+\midrule
+$(100, 100, 0.01)$ & Downhill & $\le 0.04329051$ & $\ge 0.14666527105$ & $\mathbf{>3.3879\times}$ & $\le 0.303133$ & $>48.38\%$ \\
+$(400, 200, 2.0)$ & \textbf{Uphill} & $\le 0.001147734$ & $\ge 0.03036339258$ & $\mathbf{>26.455\times}$ & $\le 0.045255$ & $>67.09\%$ \\
+$(10^4, 10^3, 0.01)$ & Downhill & $\le 0.00330036$ & $\ge 0.14622680418$ & $\mathbf{>44.306\times}$ & $\le 0.148156$ & $\mathbf{>98.69\%}$ \\
+$(10^4, 10^3, 1.0)$ & Zero-affinity & $\le 0.0000972305$ & $\ge 0.05521466941$ & $\mathbf{>567.87\times}$ & $\le 0.055814$ & $\mathbf{>98.92\%}$ \\
+$(10^4, 10^3, 2.0)$ & \textbf{Uphill} (3:1) & $\le 0.0000491439$ & $\ge 0.02432570226$ & $\mathbf{>494.989\times}$ & $\le 0.030855$ & $>78.83\%$ \\
+$(10^4, 10^3, 2.0)$ & \textbf{Uphill} (2-stroke) & $\le 0.0000491439$ & $\mathbf{\ge 0.03014758567}$ & $\mathbf{>613.455\times}$ & $\mathbf{\le 0.030855}$ & $\mathbf{>97.70\%}$ \\
+\bottomrule
+\end{tabular}
+\vspace{5pt}
+\caption{Outward-safe arbitrary-precision interval-arithmetic finite-over-fast separation ratios and proximity to the all-waveform Bellman cap~\eqref{eq:bellman_cap} in the scalar BEP family~\eqref{eq:bep_rates}. Upper bounds are rounded upward and lower endpoints downward; ratio inequalities hold strictly from unrounded enclosures.}
+\label{tab:uphill}
+\end{table}
+
+\section{Published Catalysis Kinetics, Work Frontier, and Nonlinear Control}
+\label{sec:benchmarks}
+
+\subsection{Published Dynamic-Catalysis Kinetics and Nonnegative-Barrier Controls}
+
+We analyze the reversible three-state microkinetic model of Foley and Razdan~\cite{Foley2024} at $T = 373.15\,\mathrm{K}$, $R_{\mathrm{gas}} = 8.314459848\,\mathrm{J/(mol\,K)}$, $F = 96{,}485\,\mathrm{J/(mol\,eV)}$, $\beta = 102{,}000\,\mathrm{J/mol}$, $\alpha = 0.6$, $E = \mathrm{BE}_{\mathrm{B}}$ (eV), $\mathrm{BE}_{\mathrm{A}} = 2E - 1.4$, and $h = (E - 1.4)F$. Here $a,b$ denote dimensional adsorption rates in $\mathrm{s}^{-1}$, with $x' = av - (d+f)x + gy$ and stationary flux $J = (afe - bdg)/[de + dg + fe + a(g+e+f) + b(d+f+g)]$:
+\begin{equation}
+\begin{aligned}
+a &= 10^6 P_{\mathrm{A}}, & b &= 10^6 P_{\mathrm{B}}, & d &= 10^{13} e^{-(2E-1.4)F/(R_{\mathrm{gas}}T)}, \\
+e &= 10^{13} e^{-EF/(R_{\mathrm{gas}}T)}, & f &= 10^{13} e^{-(\beta+\alpha h)/(R_{\mathrm{gas}}T)}, & g &= 10^{13} e^{-(\beta+(\alpha-1)h)/(R_{\mathrm{gas}}T)}.
+\end{aligned}
+\label{eq:foley}
+\end{equation}
+The published supplementary implementation optimizes $E \in [0.1,1.03]\,\mathrm{eV}$ with $d$ clipped at $10^{25}\,\mathrm{s}^{-1}$, whereas the archived rate function omits the clip and sweeps $E \in [0,2]\,\mathrm{eV}$ (retaining $\alpha = 0.6$). The published square-wave protocol holds $E = 0.1\,\mathrm{eV}$ for fraction $10^{-4}$ of each period and $0.9\,\mathrm{eV}$ otherwise at $6.1\,\mathrm{MHz}$. Alongside both specifications, we evaluate \emph{nonnegative-barrier} positive-$P_{\mathrm{B}}$ controls on $E \in [0.70, 1.03]\,\mathrm{eV}$, where exact rational arithmetic verifies that all four elementary activation barriers are nonnegative (zero $\mathrm{A}^*$-desorption barrier at $E = 0.70\,\mathrm{eV}$).
+
+\begin{theorem}[Exact Fast-Equals-Static Comparison and One-Line All-Waveform Cap]
+\label{thm:foley}
+Assume $a > b > 0$ (positive optimal static flux) in~\eqref{eq:foley}.
+\begin{enumerate}
+\item Without clipping, $d = D e^2$, $f = F_0 e^\alpha$, and $g = G_0 e^{\alpha-1}$ with $D,F_0,G_0 > 0$ and $\alpha \in (0,1)$. By Jensen's inequality on $z = \mean(e)$, $\mean(d) \ge d(z)$, $\mean(g) \ge g(z)$, and $\mean(f) \le f(z)$. Since $J(a,b,d,e,f,g)$ is decreasing in $(d,g)$ and increasing in $f$ for $J > 0$, the exact all-fast-mixtures optimum coincides with the static optimum. Moreover, since $dg = fe$, $1/J_{\mathrm{static}}$ is a positive sum of powers of $e$, strictly convex in $\ln e$, enabling exact derivative bracketing (for $P_{\mathrm{A}} = 98\,\mathrm{bar}$, $P_{\mathrm{B}} = 2\,\mathrm{bar}$, $\alpha = 0.6$, the unconstrained optimum lies at $E \approx 1.04419\,\mathrm{eV}$).
+\item For the clipped benchmark ($P_{\mathrm{A}}=98\,\mathrm{bar}$, $P_{\mathrm{B}}=2\,\mathrm{bar}$, $\alpha=0.6$, $E \in [0.1,1.03]\,\mathrm{eV}$, $d_{\mathrm{clip}} = \min(d,10^{25})$), set $z_0 = 10^6$. For $z \le z_0$, the tangent $D(2ze - z^2)$ lies below $10^{25}$ throughout $[0.1,1.03]$ (verified $2Dz_0 e_{\max} < 10^{25}$), preserving Jensen domination; for $z \ge z_0$, the tangent at $z_0$ gives $\mean(d_{\mathrm{clip}}) \ge D z_0 z$ and, since $f(z)/z$ decreases, $J_{\mathrm{fast}} \le a\mean(f)/\mean(d_{\mathrm{clip}}) \le a f(z_0)/(Dz_0^2) < 8.911\times 10^{-5}\,\mathrm{s}^{-1}$, strictly below the endpoint static flux.
+\item For every measurable periodic protocol on~\eqref{eq:foley}, define $U = \max_E \frac{af(E)}{a + d(E) + f(E)}$ and $p_0 = U/a$. Then pointwise $fx - gy + p_0 x' = U + x[(1-p_0)f - p_0(a+d)] - y[U + (1-p_0)g] \le U$, proving the all-waveform upper bound $J \le U$. Without clipping, $f \propto d^{\alpha/2}$ locates the maximum at $d^* = a\alpha/(2-\alpha)$; the clipped region contributes at most $a f_{\max}/10^{25} < U$.
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:foley} summarizes our arbitrary-precision interval certifications of~\eqref{eq:foley}. We explicitly credit Foley and Razdan~\cite{Foley2024} for the mechanism and waveform (reported near $382\,\mathrm{s}^{-1}$, reproduced here at $382.91114339\,\mathrm{s}^{-1}$ in validated interval arithmetic), while noting that its $0.1\,\mathrm{eV}$ setting implies a negative apparent $\mathrm{A}^*$-desorption barrier ($\mathrm{BE}_{\mathrm{A}} = -1.2\,\mathrm{eV}$); the $P_{\mathrm{B}} = 10^{-3}\,\mathrm{bar}$ nonnegative-barrier row proves that macroscopic ($>27.614\times$) finite-over-fast separation persists with nonnegative barriers across the entire control domain.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{} l llrrrr @{}}
+\toprule
+\textbf{Specification} & \textbf{Domain $E$ (eV)} & $(P_{\mathrm{A}},P_{\mathrm{B}})$ & \textbf{Fast ($\mathrm{s}^{-1}$)} & \textbf{Pulse ($\mathrm{s}^{-1}$)} & \textbf{$J/J_{\mathrm{fast}}$} & \textbf{Cap $U$} \\
+\midrule
+Foley--Razdan SI (6.1\,MHz) & $[0.10,1.03]$, $d{\le}10^{25}$ & $(98,2)$ & $0.02086727$ & $382.911143$ & $\mathbf{>18{,}349.8\times}$ & $<423.255$ \\
+Uncapped ($\alpha{=}0.6$) & $[0.00,2.00]$, uncapped & $(98,2)$ & $0.02161699$ & $382.911143$ & $\mathbf{>17{,}713.4\times}$ & $<423.255$ \\
+Nonneg.\ barriers (1\,kHz) & $[0.70,1.03]$, $\ge 0$ & $(100,10^{-5})$ & $30.4877675$ & $209.394080$ & $\mathbf{>6.868\times}$ & --- \\
+Nonneg.\ barriers (1\,kHz) & $[0.70,1.03]$, $\ge 0$ & $(100,10^{-4})$ & $19.2902564$ & $200.477321$ & $\mathbf{>10.3926\times}$ & --- \\
+\textbf{Nonneg.\ barriers (1\,kHz)} & $[0.70,1.03]$, $\ge 0$ & $\mathbf{(100,10^{-3})}$ & $\mathbf{5.04788241}$ & $\mathbf{139.392316}$ & $\mathbf{>27.614\times}$ & --- \\
+Nonneg.\ barriers (1\,kHz) & $[0.70,1.03]$, $\ge 0$ & $(100,10^{-2})$ & $0.98876244$ & $23.8481135$ & $\mathbf{>24.119\times}$ & --- \\
+\bottomrule
+\end{tabular}
+\vspace{5pt}
+\caption{Validated arbitrary-precision interval certifications of the Foley--Razdan~\cite{Foley2024} square-wave pulse ($0.1/0.9\,\mathrm{eV}$, duty $10^{-4}$, attaining $>90.46\%$ of the all-waveform cap $U < 423.255\,\mathrm{s}^{-1}$) and nonnegative-barrier controls ($0.71/0.90\,\mathrm{eV}$, $25/75\%$ duty, $1\,\mathrm{kHz}$). Pressures in bar; displayed rates rounded while ratio inequalities hold strictly from unrounded enclosures.}
+\label{tab:foley}
+\end{table}
+
+\subsection{Exact Thermodynamic Work Identity and Convex Work--Turnover Frontier}
+
+Returning to the unit-adsorption ($a = 1$), thermodynamically consistent bidirectional model of \S\ref{sec:catalysis} ($b > 0$, $fe = dg$, positive bounded rates on a compact family), let $G(u) = (0, \ln d(u), \ln e(u))$ denote the state free-energy vector in thermal units ($k_{\mathrm{B}}T = 1$) with cycle affinity $-\ln b$. For any piecewise-constant periodic protocol, the external thermodynamic work per unit time is the jump sum $\frac{1}{T}\sum p \cdot \Delta G$ (including the closing jump at $t = T$). Continuity of $p(t)$ and periodic Stieltjes integration by parts (applicable to any bounded-variation $G$) yield the exact linear-output identity
+\begin{equation}
+W = -\mean\big[G(u) \cdot Q_u p\big].
+\label{eq:work_id}
+\end{equation}
+For arbitrary bounded measurable $G(u)$, the right-hand side of~\eqref{eq:work_id} defines $W$ by continuous extension without assuming a pathwise jump integral or classical derivative $\dot{u}(t)$. In the two-hold family~\eqref{eq:bep_rates}, $W = (2\ln R)(\Delta x + 2\Delta y)/T$, where $\Delta x, \Delta y$ are the coverage changes during the strong stroke. Summing the nonnegative edge entropy production $(a_+ - a_-)\ln(a_+/a_-) \ge 0$ over all three reversible edges using $fe = dg$ eliminates the periodic Shannon-entropy derivative and yields the exact second-law inequality $W - J\ln b \ge 0$ (valid for thermodynamically consistent rate laws, not clipped laws).
+
+Because $(J, W)$ is a pair of linear outputs of the controlled law, its compact convex achievable region $\mathcal{K}_{J,W} \subset \mathbb{R}^2$ falls directly under Theorem~\ref{thm:replica_conv}. Separating $\mathcal{K}_{J,W} + (\mathbb{R}_{\le 0} \times \mathbb{R}_{\ge 0})$ from any point above the frontier shows that for every attainable work budget $w$, the maximum achievable turnover subject to $W \le w$ equals
+\begin{equation}
+J_{\max}(w) = \inf_{\lambda \ge 0}\Big[\lambda w + \sup_{(J,W) \in \mathcal{K}_{J,W}}(J - \lambda W)\Big]
+\label{eq:work_frontier}
+\end{equation}
+(allowing $\lambda \to \infty$ at the minimum budget). At every fixed finite price $\lambda \ge 0$, the inner support is outer-bounded by the $N$-replica LP hierarchy with error at most the $O(1/\sqrt{N})$ Hausdorff constant times $\|(1,-\lambda)\|_*$ (without claiming a uniform vertical error at vertical tangents). Across 63 feasible $(J,W)$ operating points spanning 9 $(K,b)$ pairs and 7 prices (reported strictly as sampled feasible trade-off points, not certified price-wise optima), arbitrary-precision interval verification confirms agreement between jump-sum work and~\eqref{eq:work_id} together with strict positivity $W - J\ln b > 0$ on all 63 points.
+
+\subsection{Nonlinear Bimolecular Langmuir--Hinshelwood Negative Control}
+
+To demonstrate that surpassing every static steady state does not imply surpassing fast switching, consider the dimensionless bimolecular CO-oxidation model on $\Delta_2$ ($v = 1 - x - y$, control $s \in \{1/4,1,4\}$):
+\begin{equation}
+x' = v - 0.4sx - 2sxy, \qquad y' = v^2/s - 2sxy, \qquad J = \mean(2sxy).
+\label{eq:co_ode}
+\end{equation}
+Exact polynomial root counting proves $J_{\mathrm{static}} < 3/25 = 0.12$ at every static steady state, whereas a competitive trapping-rectangle proof via validated Taylor ball arithmetic certifies a periodic witness with $J \in (0.30863730, 0.30863732)$ ($>2.57\times$ static), and yet a hyperbolic fast-switching mixture ($s = 4$ with fraction $56/75$ and $s = 1/4$ otherwise) achieves $J_{\mathrm{fast}} > 0.3183636$, strictly beating the periodic witness; the full mathematical derivation is given in Appendix~\ref{app:co}.
+
+\medskip\noindent
+\textbf{Archival verification availability.}
+All computer-assisted certificates reported in \S\ref{sec:converse}--\S\ref{sec:benchmarks} and Appendix~\ref{app:co}—exact rational Krylov checks, validated Krawczyk contractions, 30 exact-integer replica-LP dual bounds, rigorous global $\rho(b)$ interval brackets, arbitrary-precision dynamic-catalysis and work-frontier enclosures, and the validated Taylor-ball trapping-rectangle and rational fast-switching proofs—are archived in a self-contained replay package deposited in the companion GitHub repository and Zenodo archive, requiring no external solver or specialized hardware to verify independently from scratch.
+
+\section{Related Literature, Attribution, and Scope Limitations}
+\label{sec:lit}
+
+Our results connect and delimit their scope relative to three established traditions:
+\begin{itemize}
+\item \emph{Stochastic No-Pumping and Pumping-Restriction Theorems:} Sinitsyn and Nemenman~\cite{Sinitsyn2007} characterized adiabatic geometric Berry-phase pump currents; Rahav, Horowitz, and Jarzynski~\cite{Rahav2008}, Chernyak and Sinitsyn~\cite{Chernyak2008,Chernyak2012}, Maes, Neto\v{c}n\'y, and Thomas~\cite{Maes2010}, Mandal and Jarzynski~\cite{Mandal2011}, Asban and Rahav~\cite{Asban2014}, and Mandal~\cite{Mandal2014} established sufficient no-pumping conditions and topological restrictions; Raz, Suba\c{s}\i, and Jarzynski~\cite{Raz2016} proved NESS mimicking by engineered continuous protocols; Martirosyan~\cite{Martirosyan2017} studied destination-rate no-pumping symmetries; Owen, Gingrich, and Horowitz~\cite{Owen2020} established thermodynamic response bounds; and Murphy et al.~\cite{Murphy2024} demonstrated two-setting circulating currents in non-destination catalytic loops. Theorems~\ref{thm:converse}--\ref{thm:palindromic} contribute the exact necessary-and-sufficient affine-hull converse (both free and single fixed period $T$, with free-period $\le r+1$ witnesses), the exact detailed-balance cycle-constancy criterion on $2$-connected blocks, Brouwer relative-interior synthesis, and sharp-order $\Theta(1/n)$ fixed-period synthesis on $K_n$ from a single scalar field in optimal $\Theta(n^2)$ pure holds at $T = \Theta(n)$ (extending $r_n(T) = \Theta(1/n)$ to all $T \ge n$ via repetition in $O(nT)$ holds).
+\item \emph{Mean-Field MDPs and Occupation-Measure Hierarchies:} Classical fluid limits (Kurtz~\cite{Kurtz1970}) and mean-field MDPs (Gast, Gaujal, and Le Boudec~\cite{Gast2012}) study forward convergence of $N$-agent feedback systems to deterministic ODE/HJB limits. Occupation-measure and dissipativity frameworks (Colonius~\cite{Colonius1988}, Gaitsgory~\cite{Gaitsgory1992}, Angeli, Amrit, and Rawlings~\cite{Angeli2012}, Dong and Angeli~\cite{Dong2018}) relax periodic control via measures or polynomial storage functions, and Generalised Superintelligence~\cite{GSI2026} applied a degree-two Bernstein storage certificate to an oxygen-evolution cycle. Making no claim of priority for the Bernstein basis or generic occupation measures, Proposition~\ref{prop:bernstein} and Theorems~\ref{thm:replica_conv}--\ref{thm:sharp_sqrtN} invert the mean-field direction: they use $N$-copy shared-action histogram feedback as a monotonically nested computable outer LP hierarchy converging down to the deterministic open-loop region $\mathcal{K}$, prove its exact duality with degree-$N$ simplex Bernstein/Handelman storage LPs, establish a uniform non-asymptotic $O(1/\sqrt{N})$ Hausdorff rate in all directions simultaneously, and prove sharpness even after affine-hull intersection.
+\item \emph{Dynamic / Programmable Catalysis and Periodic Control:} Horn and Lin~\cite{Horn1967}, Bailey and Horn~\cite{Bailey1971}, and Hartl~\cite{Hartl1993} introduced periodic relaxed controls and properness criteria; Bogod and Rahav~\cite{Bogod2022} analyzed singular fast optima in two-site pumps; Zhang and Lu~\cite{Zhang2023} formalized fast-switching convex-hull rates; Ardagh, Abdelrahman, and Dauenhauer~\cite{Ardagh2019}, Foley and Razdan~\cite{Foley2024}, Colombo Tedesco et al.~\cite{Colombo2024,Colombo2025}, Manoj et al.~\cite{Manoj2026}, and Flory et al.~\cite{Flory2026} studied programmable catalysis mechanisms and parametric optimization; Gallagher, Penocchio, Bergman, and Toste~\cite{Gallagher2026} analyzed conformational catalysis beyond the static Sabatier limit; and Generalised Superintelligence~\cite{GSI2026} proved static log-concavity, $n=2$ fast-switching optimality, a $9.3\%$ three-state counterexample, and a degree-two OER cap. Theorems~\ref{thm:bellman}--\ref{thm:foley} and \S\ref{sec:benchmarks} contribute the all-measurable-waveform Bellman ceiling $J \le \rho(b) + C(b)/K$ proving global asymptotic optimality of a two-stroke square wave, the sharp fast-switching AM--GM ceiling establishing unbounded $\Theta(K)$ separation including uphill pumping ($b > 1$), rigorous published-model and nonnegative-barrier certifications, and the convex thermodynamic work--turnover frontier.
+\end{itemize}
+
+\medskip\noindent
+\textbf{Explicit scope limitations.}
+(1) All results apply to explicit mean-field and continuous-time Markov kinetic models; no experimental catalyst material performance is claimed.
+(2) Theorem~\ref{thm:bellman} establishes an explicit uniform $O(1/K)$ finite-contrast upper bound rather than an exact fixed-$K$ equality, and the one-line Lyapunov cap $U < 423.255\,\mathrm{s}^{-1}$ on~\eqref{eq:foley} is a certified upper bound rather than an asserted supremum.
+(3) Section~\ref{sec:converse} characterizes mean currents rather than fluctuation or thermodynamic uncertainty bounds, while Section~\ref{sec:replica}'s finite-alphabet LP bounds apply to discrete alphabets unless augmented by the \S\ref{sec:replica} continuous-modulus certificate, with no polynomial-in-$n$ complexity claim.
+
+\section{Discussion}
+\label{sec:discussion}
+
+Our theorems resolve the attainability hull, fixed-period scalar synthesis order, outer-hierarchy convergence rate, and high-contrast all-waveform dynamic Sabatier ceiling, while pointing directly to five sharp open questions.
+
+\begin{openquestion}[Exact Fixed-$K$ Global Optimality Beyond the High-Contrast Limit]
+For the scalar bidirectional three-state catalytic family~\eqref{eq:bep_rates} on a fixed finite input range $[1,R]$ at finite contrast $K > 0$ (without sending $K \to \infty$), does a two-stroke bang--bang protocol remain globally optimal over all measurable periodic waveforms and periods, or can three-level or singular continuous protocols strictly surpass every two-stroke cycle at intermediate $K$?
+\end{openquestion}
+\noindent\emph{Why it matters:} Determining whether singular arcs or multi-level pulses ever beat bang--bang square waves in three-state BEP catalysis identifies the true optimal waveform class across realistic finite-barrier catalytic materials.
+
+\begin{openquestion}[Optimal Multi-Level Structure on Complete-Graph Ring Pumping]
+For the reflection-symmetric finite Gaussian destination-rate alphabets $u \in \{1,\dots,n\}$ on $K_4$ and $K_5$ of Table~\ref{tab:replica_lp} (where certified periodic lower bounds reach $95.84\%$ and $96.22\%$ of the $N=32$ replica-LP upper bounds), is the exact global open-loop supremum achieved by a simple cyclic $n$-hold sequence $[1,2,\dots,n]$ with tuned durations, or can longer non-cyclic multi-pulse words strictly surpass the optimal $n$-hold cycle?
+\end{openquestion}
+\noindent\emph{Why it matters:} Resolving this determines whether optimal finite-frequency stochastic pumping on structured finite alphabets obeys a minimal-cycle-length principle analogous to Pontryagin switching bounds.
+
+\begin{openquestion}[Joint Scaling in State Count and Accuracy for Outer-Closure Hierarchies]
+Because $\binom{N+n-1}{n-1}$ grows polynomially in $n$ at fixed $N$ yet exponentially in $\min(n,N)$ when both state count $n$ and inverse accuracy $1/\varepsilon$ grow, can the $O(1/\sqrt{N})$ Hausdorff rate of Theorem~\ref{thm:replica_conv} be accelerated—or its joint complexity in $(n, 1/\varepsilon)$ sharply reduced for sparse or local biochemical networks—by combining empirical-histogram constraints with second-order moment, sum-of-squares, or correlation-decay constraints?
+\end{openquestion}
+\noindent\emph{Why it matters:} Breaking the $O(1/\sqrt{N})$ shot-noise barrier and joint $(n,N)$ growth would enable exact certified outer bounds for large multi-intermediate catalytic and metabolic networks ($n \ge 10$).
+
+\begin{openquestion}[Exact Minimum Thermodynamic Work per Turnover in Nonlinear Catalysis]
+Within a specified thermodynamically consistent nonlinear Langmuir--Hinshelwood rate class (incorporating bimolecular surface steps $\theta_{\mathrm{A}}\theta_{\mathrm{B}}$ and dissociative adsorption $\theta_*^2$ with vacancy $\theta_* = v$ under fixed bounded inputs), what is the exact minimum external driving work per turnover $\overline{W}_{\min}(\overline{\mathrm{TOF}})$ (with $\overline{\mathrm{TOF}} = J$) required to surpass both the static Sabatier peak and the fast-switching convex-hull ceiling?
+\end{openquestion}
+\noindent\emph{Why it matters:} Establishing sharp energy-efficiency limits directly governs the energetic viability of electrically and photochemically driven programmable catalytic reactors.
+
+\begin{openquestion}[Exact Leading Constant and Short-Period Scaling of $r_n(T)$]
+Theorem~\ref{thm:palindromic} determines the exact asymptotic order $r_n(T) = \Theta(1/n)$ for all $T \ge n$ and $\sup_{T>0} r_n(T) = \Theta(1/n)$ for the normalized scalar destination-rate family~\eqref{eq:norm_dest}; what is the exact sharp leading constant $\lim_{n \to \infty} n \sup_{T>0} r_n(T)$, and what is the sharp asymptotic decay of $r_n(T)$ in the short-period regime $T \ll n$?
+\end{openquestion}
+\noindent\emph{Why it matters:} Pinning down the exact leading constant and short-period law quantifies the ultimate bandwidth-to-dimension efficiency of controlling high-dimensional stochastic circulation networks through a single global scalar field.
+
+\appendix
+
+\section{Proof Details for the Nonlinear CO-Oxidation Negative Control}
+\label{app:co}
+
+For the bimolecular Langmuir--Hinshelwood CO-oxidation system~\eqref{eq:co_ode} on $\Delta_2$ with control $s \in \{1/4,1,4\}$, the three claims summarized in \S\ref{sec:benchmarks} follow by direct algebraic and interval-analytic verification:
+\begin{enumerate}
+\item \emph{Exact static cap:} On the boundary $y = 1, x = v = 0$, $J = 0$. For interior static steady states ($v > 0$), eliminating $x = v/[2s(y+0.2)]$ and $v$ gives
+\[
+J = \frac{vy}{y+0.2} = \frac{y(1-y)}{y+0.2} - \frac{y^2}{2(y+0.2)^3}.
+\]
+Exact polynomial root counting on $(0,1)$ certifies $J_{\mathrm{static}} < 3/25 = 0.12$ at every static steady state.
+\item \emph{Certified periodic witness:} Because~\eqref{eq:co_ode} is competitive on $\Delta_2$ (off-diagonal Jacobian entries are nonpositive after sign change on one coordinate), two opposite corners of a trapping rectangle (radii $\sim 4\times 10^{-13}$) enclose its return map strictly inside itself via validated order-28 Taylor ball arithmetic. At every integration step, Taylor coefficients at order $k \ge 1$ satisfy the verified inductive bounds $48^k$ for $x$, $y$, and accumulated product and $3 \cdot 48^k$ for $v$, with truncation remainder bounded by $0.126^{29}/(1 - 0.126)$. By Brouwer's theorem on the invariant rectangle, this certifies a periodic trajectory with $J \in (0.30863730, 0.30863732)$, exceeding every static steady state by more than $2.57\times$.
+\item \emph{Hyperbolic fast-switching superiority:} Mixing $s = 4$ with fraction $56/75$ and $s = 1/4$ otherwise yields $u = \bar{s} = 61/20$ and $q = \overline{1/s} = 6/5$. On the $x$-nullcline, $v = (1-y)f_0/(1+f_0)$ with $f_0 = 2u(y+0.2)$, which is strictly decreasing on $y \in (0.3,0.4)$. The reduced steady equation $v[qv - y/(y+0.2)] = 0$ crosses zero with negative derivative; since $\partial_x x' < 0$, the Jacobian has positive determinant and negative trace, proving the averaged equilibrium is hyperbolic stable and attained by short-period cycles via the implicit function theorem on the scaled period displacement. Exact rational bracketing certifies
+\[
+J_{\mathrm{fast}} > \frac{13775889902695192496451078625}{43270929025873698933276934144} > 0.3183636,
+\]
+strictly surpassing the certified periodic witness (without asserting a bound over all finite-period protocols).
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{Angeli2012}
+D.~Angeli, R.~Amrit, and J.~B.~Rawlings,
+\emph{On average performance and stability of economic model predictive control},
+IEEE Trans.\ Autom.\ Control \textbf{57} (2012), 1615--1626.
+
+\bibitem{Ardagh2019}
+M.~A.~Ardagh, O.~A.~Abdelrahman, and P.~J.~Dauenhauer,
+\emph{Principles of dynamic heterogeneous catalysis: surface resonance and turnover frequency response},
+ACS Catal.\ \textbf{9} (2019), 6929--6937.
+
+\bibitem{Asban2014}
+S.~Asban and S.~Rahav,
+\emph{No-pumping theorem for many particle stochastic pumps},
+Phys.\ Rev.\ Lett.\ \textbf{112} (2014), 050601.
+
+\bibitem{Bailey1971}
+J.~E.~Bailey and F.~J.~M.~Horn,
+\emph{Comparison between two sufficient conditions for improvement of an optimal steady-state process by periodic operation},
+J.\ Optim.\ Theory Appl.\ \textbf{7} (1971), 378--384.
+
+\bibitem{Bogod2022}
+I.~Bogod and S.~Rahav,
+\emph{Singular optimal driving cycles of stochastic pumps},
+Phys.\ Rev.\ Research \textbf{4} (2022), 023204.
+
+\bibitem{Chernyak2008}
+V.~Y.~Chernyak and N.~A.~Sinitsyn,
+\emph{Pumping-restriction theorem for stochastic networks},
+Phys.\ Rev.\ Lett.\ \textbf{101} (2008), 160601.
+
+\bibitem{Chernyak2012}
+V.~Y.~Chernyak, J.~R.~Klein, and N.~A.~Sinitsyn,
+\emph{Quantization and fractional quantization of currents in periodically driven stochastic systems. I. Average currents},
+J.\ Chem.\ Phys.\ \textbf{136} (2012), 154107.
+
+\bibitem{Colombo2024}
+C.~Colombo Tedesco, J.~R.~Kitchin, and C.~D.~Laird,
+\emph{Cyclic steady-state simulation and waveform design for dynamic/programmable catalysis},
+J.\ Phys.\ Chem.\ C \textbf{128} (2024), 8993--9002.
+
+\bibitem{Colombo2025}
+C.~Colombo Tedesco, C.~D.~Laird, J.~R.~Kitchin, and A.~S.~Khair,
+\emph{Multiscale perturbation methods for dynamic/programmable catalysis},
+Ind.\ Eng.\ Chem.\ Res.\ \textbf{64} (2025), 21438--21448.
+
+\bibitem{Colonius1988}
+F.~Colonius,
+\emph{Optimal Periodic Control},
+Lecture Notes in Mathematics \textbf{1313}, Springer, Berlin, 1988.
+
+\bibitem{Dong2018}
+Z.~Dong and D.~Angeli,
+\emph{Analysis of economic model predictive control with terminal penalty functions on generalized optimal regimes of operation},
+Int.\ J.\ Robust Nonlinear Control \textbf{28} (2018), 4790--4815.
+
+\bibitem{Flory2026}
+J.~C.~Flory, A.~Mukherjee, P.~J.~Dauenhauer, and V.~M.~Zavala,
+\emph{Computing optimal programs for programmable catalysts using Bayesian optimization},
+ChemRxiv (2026), doi:10.26434/chemrxiv.15004492/v1;
+Comput.\ Chem.\ Eng.\ \textbf{216} (2027), 109919.
+
+\bibitem{Foley2024}
+B.~L.~Foley and N.~K.~Razdan,
+\emph{Clarifying mechanisms and kinetics of programmable catalysis},
+iScience \textbf{27} (2024), 109543; archived code doi:10.5281/zenodo.10059273.
+
+\bibitem{Gaitsgory1992}
+V.~Gaitsgory,
+\emph{Suboptimization of singularly perturbed control systems},
+SIAM J.\ Control Optim.\ \textbf{30} (1992), 1228--1249.
+
+\bibitem{Gallagher2026}
+J.~M.~Gallagher, E.~Penocchio, R.~G.~Bergman, and F.~D.~Toste,
+\emph{Conformational dynamics for catalysis beyond the Sabatier limit},
+J.\ Am.\ Chem.\ Soc.\ \textbf{148} (2026), 39417--39432.
+
+\bibitem{Gast2012}
+N.~Gast, B.~Gaujal, and J.-Y.~Le Boudec,
+\emph{Mean field for Markov decision processes: from discrete to continuous optimization},
+IEEE Trans.\ Autom.\ Control \textbf{57} (2012), 2266--2280.
+
+\bibitem{GSI2026}
+Generalised Superintelligence,
+\emph{Log-concave turnover frequency and a dynamic cap for oxygen evolution},
+Technical Report (16 Nov.\ 2026), available at \url{https://generalised.si/research/catalysis-limits} (accessed Dec.\ 2026).
+
+\bibitem{Hartl1993}
+R.~F.~Hartl,
+\emph{On the properness of one-dimensional periodic control problems},
+Syst.\ Control Lett.\ \textbf{20} (1993), 393--395.
+
+\bibitem{Horn1967}
+F.~J.~M.~Horn and R.~C.~Lin,
+\emph{Periodic processes: a variational approach},
+Ind.\ Eng.\ Chem.\ Process Des.\ Dev.\ \textbf{6} (1967), 21--30.
+
+\bibitem{Kurtz1970}
+T.~G.~Kurtz,
+\emph{Solutions of ordinary differential equations as limits of pure jump Markov processes},
+J.\ Appl.\ Probab.\ \textbf{7} (1970), 49--58.
+
+\bibitem{Maes2010}
+C.~Maes, K.~Neto\v{c}n\'y, and S.~R.~Thomas,
+\emph{General no-go condition for stochastic pumping},
+J.\ Chem.\ Phys.\ \textbf{132} (2010), 234116.
+
+\bibitem{Mandal2014}
+D.~Mandal,
+\emph{Unification and new extensions of the no-pumping theorems of stochastic pumps},
+EPL \textbf{108} (2014), 50001.
+
+\bibitem{Mandal2011}
+D.~Mandal and C.~Jarzynski,
+\emph{A proof by graphical construction of the no-pumping theorem of stochastic pumps},
+J.\ Stat.\ Mech.\ (2011), P10006.
+
+\bibitem{Manoj2026}
+A.~Manoj, Y.~M.~Psarellis, G.~R.~Wittreich, M.~E.~Kavousanakis, P.~J.~Dauenhauer, and I.~G.~Kevrekidis,
+\emph{Designing the protocols for programmable ammonia catalysis},
+ACS Catal.\ \textbf{16} (2026), 10931--10946.
+
+\bibitem{Martirosyan2017}
+N.~H.~Martirosyan,
+\emph{No-pumping theorem for non-Arrhenius rates},
+Chin.\ J.\ Phys.\ \textbf{55} (2017), 500--507.
+
+\bibitem{Murphy2024}
+M.~A.~Murphy, S.~R.~Gathmann, C.~J.~Bartel, O.~A.~Abdelrahman, and P.~J.~Dauenhauer,
+\emph{Catalytic resonance theory: circumfluence of programmable catalytic loops},
+J.\ Catal.\ \textbf{430} (2024), 115343.
+
+\bibitem{Owen2020}
+J.~A.~Owen, T.~R.~Gingrich, and J.~M.~Horowitz,
+\emph{Universal thermodynamic bounds on nonequilibrium response with biochemical applications},
+Phys.\ Rev.\ X \textbf{10} (2020), 011066.
+
+\bibitem{Rahav2008}
+S.~Rahav, J.~Horowitz, and C.~Jarzynski,
+\emph{Directed flow in non-adiabatic stochastic pumps},
+Phys.\ Rev.\ Lett.\ \textbf{101} (2008), 140602.
+
+\bibitem{Raz2016}
+O.~Raz, Y.~Suba\c{s}\i, and C.~Jarzynski,
+\emph{Mimicking nonequilibrium steady states with time-periodic driving},
+Phys.\ Rev.\ X \textbf{6} (2016), 021022.
+
+\bibitem{Sinitsyn2007}
+N.~A.~Sinitsyn and I.~Nemenman,
+\emph{The Berry phase and the pump flux in stochastic chemical kinetics},
+EPL \textbf{77} (2007), 58001.
+
+\bibitem{Zhang2023}
+Z.~Zhang and Z.~Lu,
+\emph{Nonequilibrium theoretical framework and universal design principles of oscillation-driven catalysis},
+J.\ Phys.\ Chem.\ Lett.\ \textbf{14} (2023), 7541--7548;
+see also Z.~Zhang, V.~Du, and Z.~Lu, Phys.\ Rev.\ E \textbf{107} (2023), L012102.
+
+\end{thebibliography}
+
+\end{document}
