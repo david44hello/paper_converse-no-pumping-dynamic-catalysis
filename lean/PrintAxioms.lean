@@ -1,0 +1,39 @@
+/- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE. -/
+module
+import DynamicCatalysis
+import RegistrySolution
+
+#check @Pump.free_period_converse
+#print axioms Pump.free_period_converse
+
+#check @DynamicCatalysis.thm_2_1_and_2_3_converse_no_pumping_and_synthesis
+#check @DynamicCatalysis.thm_3_2_sharp_palindromic_synthesis
+#check @DynamicCatalysis.thm_4_2_replica_lp_nesting_and_convergence
+#check @DynamicCatalysis.thm_5_1_to_6_1_dynamic_catalysis_and_work_frontier
+
+#print axioms DynamicCatalysis.poisson_residual_no_pumping_equivalence
+#print axioms DynamicCatalysis.detailed_balance_cycle_constancy_criterion
+#print axioms DynamicCatalysis.convex_closure_from_block_approximation
+#print axioms DynamicCatalysis.kn_two_level_nullity_and_three_hold_area_law
+#print axioms DynamicCatalysis.norm_dest_matrix_and_jtilde_bound
+#print axioms DynamicCatalysis.four_hold_block_exact_increment
+#print axioms DynamicCatalysis.palindromic_allocation_and_purification_moments
+#print axioms DynamicCatalysis.three_block_circulation_upper_bound
+#print axioms DynamicCatalysis.bernstein_storage_generator_equivalence
+#print axioms DynamicCatalysis.deletion_kernel_intertwining_and_nesting
+#print axioms DynamicCatalysis.contraction_block_iteration_and_hausdorff_rate
+#print axioms DynamicCatalysis.reversible_triangle_sqrtN_lower_bound
+#print axioms DynamicCatalysis.parallel_two_channel_binomial_sharpness
+#print axioms DynamicCatalysis.fast_switching_amgm_cap
+#print axioms DynamicCatalysis.bellman_envelope_strong_weak_combination
+#print axioms DynamicCatalysis.bep_sharpness_and_unbounded_separation
+#print axioms DynamicCatalysis.foley_fast_equals_static_and_lyapunov_cap
+#print axioms DynamicCatalysis.thermodynamic_work_second_law_frontier_and_co_static_cap
+#print axioms DynamicCatalysis.nv_converse_no_pumping_input
+#print axioms DynamicCatalysis.nv_palindromic_synthesis_input
+#print axioms DynamicCatalysis.nv_replica_hierarchy_input
+#print axioms DynamicCatalysis.nv_catalysis_dynamics_input
+#print axioms DynamicCatalysis.thm_2_1_and_2_3_converse_no_pumping_and_synthesis
+#print axioms DynamicCatalysis.thm_3_2_sharp_palindromic_synthesis
+#print axioms DynamicCatalysis.thm_4_2_replica_lp_nesting_and_convergence
+#print axioms DynamicCatalysis.thm_5_1_to_6_1_dynamic_catalysis_and_work_frontier

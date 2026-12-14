@@ -1,0 +1,111 @@
+version: v0.4
+project:
+  name: The free-period converse no-pumping theorem with a finite hold bound
+  description: >-
+    Lean proves the free-period affine-hull result of Theorem 2.1 for
+    finite-state continuous-time Markov dynamics and arbitrary linear
+    vector outputs. Assume mass conservation and entrywise positivity
+    of each matrix exponential at every positive time. Every nonempty
+    word of positive holds has exactly one periodic probability state.
+    Lean constructs a stationary probability for the reference setting
+    and a normalized Poisson potential. Relative to the static output,
+    the directions spanned by the actual period averages equal the
+    span of the residual outputs on the least generator-invariant space
+    containing the reference probability. If this space has dimension r,
+    words with at most r+1 holds give the same span. The fixed-period
+    refinement and the paper's other applications are separate.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.PR, math.OC]
+  msc2020: [60J27, 49K15, 82C35]
+sources:
+- title: The Converse No-Pumping Theorem, Replica-LP Boundaries, and All-Waveform Limits for Dynamic Catalysis
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25169471
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25169471
+  relationship: formalizes
+  note: >-
+    Version 1.02, Section 2.1, lines 225–255. The comparison covers
+    the free-period theorem and its finite hold bound. Its hypotheses
+    state positivity of the transition kernels directly.
+- title: Directed Flow in Nonadiabatic Stochastic Pumps
+  authors: [Saar Rahav, Jordan Horowitz, Christopher Jarzynski]
+  id: 10.1103/PhysRevLett.101.140602
+  type: paper
+  location: https://doi.org/10.1103/PhysRevLett.101.140602
+  relationship: background
+  note: Background on no-pumping conditions for driven stochastic systems.
+- title: Pumping Restriction Theorem for Stochastic Networks
+  authors: [V. Y. Chernyak, N. A. Sinitsyn]
+  id: 10.1103/PhysRevLett.101.160601
+  type: paper
+  location: https://doi.org/10.1103/PhysRevLett.101.160601
+  relationship: background
+  note: Background on restrictions on currents in periodically driven networks.
+status:
+  completeness: partial
+  scope: >-
+    Pump.free_period_converse is the sole comparison. Its proof derives
+    contraction, the periodic states, Poisson solvability and both span
+    equalities directly. RegistryChallenge has one comparison placeholder.
+    RegistrySolution and the supporting library have no open proofs or
+    custom axioms. The 26 separate supporting declarations include four
+    conditional applications and four consistency witnesses. The supporting
+    deduction for Theorems 2.1 and 2.3 still assumes the two implications
+    on annihilators, approximation and a fixed point property. The
+    compared proof uses none of these inputs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction OpenAI Codex developed the free-period
+      theorem, its proof and the comparison. Google Gemini developed the
+      supporting library. Separate OpenAI Codex and Google Gemini sessions
+      independently checked the statement and scope. No human review is
+      claimed.
+fidelity:
+  divergences: >-
+    Lean includes the one-state case and uses positive-time kernel
+    positivity directly for irreducibility. The setting type requires
+    no topology. A right fold puts the final hold at the list head.
+    The two affine hulls are represented by direction spans based at
+    the static mean, which a single reference hold realizes. Uniqueness
+    is asserted for periodic probabilities. The normalized potential is
+    existential. Fixed-period analytic continuation, general measurable
+    protocols, the separate scalar reformulation, convex synthesis,
+    replica bounds and catalysis applications are outside this comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  - Google Gemini
+  notes: >-
+    Independent sessions checked the exponential dynamics, positive
+    hold durations, integration order, periodic state definition,
+    residual span and free-period hold count against Theorem 2.1.
+alignment:
+  namespace: Pump
+  statements:
+  - source: >-
+      Let n ≥ 1 and m ≥ 0 be integers. For any setting type with chosen
+      reference o, let Q_u act linearly on real n-vectors and C_u map
+      them linearly to real m-vectors. Assume each Q_u has zero column
+      sums and exp(t Q_u) has strictly positive entries for every t > 0.
+      Each nonempty finite word of positive durations has a unique
+      periodic probability state. There exist a probability p with Q_o p = 0
+      and a linear H with H p = 0 and H Q_o x = C_o x − mass(x)c for
+      all x, where mass is the coordinate sum and c = C_o p. Let V be the
+      least subspace containing p and invariant under all Q_u. The span
+      of the period averages minus c equals the span of C_u x − mass(x)c
+      − H Q_u x for all u and x in V. Averages integrate C_u along the
+      exponential flow from each incoming state and divide the total by
+      the period. The same equality holds with at most dim(V)+1 holds.
+    lean: Pump.free_period_converse
+    module: RegistryChallenge
+    status: proved
