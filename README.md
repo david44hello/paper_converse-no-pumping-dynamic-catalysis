@@ -36,4 +36,8 @@ python3 -B verify_all.py
 8. `co_bounds.py` — Exact polynomial root-counting static cap ($J_{\mathrm{static}} < 3/25$) and rational fast-switching witness ($J_{\mathrm{fast}} > 0.3183636$) for the nonlinear CO-oxidation negative control (§6.3, Appendix A).
 9. `nonlinear.py --verify` — 200-bit Arb order-28 Taylor-ball competitive trapping-rectangle proof for the nonlinear CO-oxidation periodic witness (`co_box.json`, §6.3, Appendix A).
 
-*(Durable Zenodo Concept DOI and Hexagon preprint links will be added immediately upon publication.)*
+## Durable Preprint Links
+
+- **Zenodo (all versions, durable Concept DOI):** [https://doi.org/10.5281/zenodo.25169471](https://doi.org/10.5281/zenodo.25169471) (v1.02 record `25169472`; hosts frozen PDF and `current_certificates_v020.tar.gz`)
+- **Hexagon (durable unversioned URL):** [https://hexagonmath.org/2612.01839](https://hexagonmath.org/2612.01839) (`hexagon:2612.01839`)
+- **GitHub repository:** [https://github.com/david44hello/paper_converse-no-pumping-dynamic-catalysis](https://github.com/david44hello/paper_converse-no-pumping-dynamic-catalysis)
