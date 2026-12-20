@@ -1,23 +1,23 @@
 # The Converse No-Pumping Theorem, Replica-LP Boundaries, and All-Waveform Limits for Dynamic Catalysis
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (First version: December 13, 2026; This version: December 17, 2026)
+**Version:** `v3` (First version: December 13, 2026; This version: December 20, 2026; registry link added; mathematics unchanged)
 
 ## Abstract
 
-We resolve four open problems for periodically driven Markov networks and dynamic catalysis. First, we prove an exact necessary-and-sufficient converse to the stochastic No-Pumping Theorem: for any irreducible generator family and linear currents, the affine hull of period-averaged outputs equals an explicit affine subspace at free and fixed period, reducing under detailed balance at full reachable rank to conductance-ratio constancy on simple cycles, while finite words realize every relative interior point of the compact convex attainable region. Second, on complete graphs, one scalar control yields zero static, fast, or two-level current yet spans the cycle space via three-level cycles and explicitly synthesizes a sharp-order circulation ball in optimal quadratic hold count. Third, a nested replica LP hierarchy dual to Bernstein storage functions encloses the attainable region at a sharp inverse-square-root Hausdorff rate. Fourth, a Bellman value function proves an all-waveform catalytic cap matched by a two-stroke square wave, establishing unbounded linear separation over fast switching including uphill pumping. The free-period affine-hull equality and elementary steps of the other proofs are verified in Lean.
+We resolve four open problems for periodically driven Markov networks and dynamic catalysis. First, we prove an exact necessary-and-sufficient converse to the stochastic No-Pumping Theorem: for any irreducible generator family and linear currents, the affine hull of period-averaged outputs equals an explicit affine subspace at free and fixed period, reducing under detailed balance at full reachable rank to conductance-ratio constancy on simple cycles, while finite words realize every relative interior point of the compact convex attainable region. Second, on complete graphs, one scalar control yields zero static, fast, or two-level current yet spans the cycle space via three-level cycles and explicitly synthesizes a sharp-order circulation ball in optimal quadratic hold count. Third, a nested replica LP hierarchy dual to Bernstein storage functions encloses the attainable region at a sharp inverse-square-root Hausdorff rate. Fourth, a Bellman value function proves an all-waveform catalytic cap matched by a two-stroke square wave, establishing unbounded linear separation over fast switching including uphill pumping. The free-period affine-hull equality and supporting steps of the other proofs are verified in Lean.
 
 ## Lean 4 Formalization
 
-The Lean 4 formalization (zero custom axioms; checked with `lake comparator` using `nanoda 0.4.32`) is published at tag `v2.01`:  
+Only the free-period converse no-pumping affine-hull theorem was checked locally with `lake comparator` using `nanoda 0.4.32` (zero custom axioms) and registered on Palomar at [`PALOMAR-2026-12-18-000030`](https://palomar-registry.org/entry?id=PALOMAR-2026-12-18-000030&version=1). Supporting algebraic and inequality steps of the other proofs are formalized separately in the companion library at tag `v2.01`:  
 [https://github.com/david44hello/paper_converse-no-pumping-dynamic-catalysis/tree/v2.01/lean](https://github.com/david44hello/paper_converse-no-pumping-dynamic-catalysis/tree/v2.01/lean)
 
 ## Files
 
-This repository accompanies the manuscript *The Converse No-Pumping Theorem, Replica-LP Boundaries, and All-Waveform Limits for Dynamic Catalysis* (`v2`, December 17, 2026). It contains:
+This repository accompanies the manuscript *The Converse No-Pumping Theorem, Replica-LP Boundaries, and All-Waveform Limits for Dynamic Catalysis* (`v3`, December 20, 2026). It contains:
 
-- `converse_no_pumping_dynamic_catalysis_v2.pdf` — Frozen manuscript PDF (22 pages, 664,088 bytes, SHA-256 `5eed8097f9bd3a052f2dcc3352c77819b602956cd6f77554a6ad5f313d5c1de6`, MD5 `f4b6b76f078dd92fd51263e950622e3f`)
-- `converse_no_pumping_dynamic_catalysis_v2.tex` — Self-contained LaTeX source matching the frozen PDF identically (109,411 bytes, SHA-256 `d407c8765015e9d8895f17220688a8849ced6248a8e70948eb544983a6194bd3`, MD5 `fd7eb5397da283a672d55e0fc0231f6a`)
+- `converse_no_pumping_dynamic_catalysis_v3.pdf` — Frozen manuscript PDF (22 pages, 666,074 bytes, SHA-256 `43ba18b14615291d4bb0d86b3e1010ca4479614468019fd52cab86b1d8d04aad`, MD5 `2675cacdb2fc859a3c394158df6709bc`)
+- `converse_no_pumping_dynamic_catalysis_v3.tex` — Self-contained LaTeX source matching the frozen PDF identically (110,129 bytes, SHA-256 `93ad414dd726653c66ba5ac0fc8190690dc0450cbc5f4c100bdae88aded8dfc4`, MD5 `9804383d3cbe9a00b32f2de206593459`)
 - `current_certificates_v020.tar.gz` — Self-contained computer-assisted verification archive (590,806 bytes, SHA-256 `54a6005056cc227cded69e1cd28e90f9daa2adf17b8100b086fb64286c7eac00`, MD5 `f28bb37e4c4ecede3643617bd4c24c35`)
 - `SHA256SUMS.txt` — Cryptographic checksums for all top-level artifacts
 
@@ -48,7 +48,7 @@ python3 -B verify_all.py
 
 ## Durable Preprint Links
 
-- **Zenodo (v2):** [https://doi.org/10.5281/zenodo.25349010](https://doi.org/10.5281/zenodo.25349010) ([latest version, Concept DOI: 10.5281/zenodo.25169471](https://doi.org/10.5281/zenodo.25169471))
+- **Zenodo (v3):** [https://doi.org/10.5281/zenodo.25451936](https://doi.org/10.5281/zenodo.25451936) ([latest version, Concept DOI: 10.5281/zenodo.25169471](https://doi.org/10.5281/zenodo.25169471))
 - **Hexagon (durable unversioned URL):** [https://hexagonmath.org/2612.01839](https://hexagonmath.org/2612.01839) (`hexagon:2612.01839`)
 - **GitHub repository:** [https://github.com/david44hello/paper_converse-no-pumping-dynamic-catalysis](https://github.com/david44hello/paper_converse-no-pumping-dynamic-catalysis)
 
