@@ -1,0 +1,329 @@
+version: v0.4
+project:
+  name: >-
+    The Converse No-Pumping Theorem, Replica-LP Boundaries, and All-Waveform Limits for Dynamic Catalysis
+  description: >-
+    Forty-two compared theorems on finite-state Markov chains whose generators are switched periodically. No
+    result of others is a hypothesis. (2) For irreducible generators every nonempty word of holds has
+    exactly one periodic probability state, and the reference setting has one stationary state and one
+    solution of the Poisson equation. The affine hull of the period averages of linear outputs in a
+    finite-dimensional space is the static value plus an explicit subspace, for free period, for every fixed
+    period, and for words with at most r+1 holds, where r is the dimension of the reachable space. A scalar
+    output has the same average over every word if and only if it has a potential on the reachable space.
+    Under detailed balance on a connected graph the subspace of the currents is the stated intersection. If
+    the reachable space is everything, it is zero if and only if the conductance ratios are constant on
+    every simple cycle, equivalently on every 2-connected block. For outputs with a common bound the closed
+    region is compact and convex, and every point of its relative interior is the average over one finite
+    word. (3) On the complete graph, for two families with one scalar control, static settings and fast
+    mixtures give no current, measurable controls with two values give no mean current, words of three holds
+    obey an area law, and for n >= 3 states their currents at n distinct levels span the cycle space. For n
+    >= 3 normalized destination columns within distance 1/8 of the identity, such as the n integer levels of
+    the normalized family, every circulation below an explicit bound is the mean current of a word with the
+    given period and at most 16n(2n-1) holds. For these levels the largest radius obeys the stated bounds,
+    of order 1/n for periods T >= n, and at a fixed period any ball needs at least D+1 holds, and at least
+    (D+1)/2 if all real levels are allowed, D = (n-1)(n-2)/2. (4) The generator of N replicas acts on
+    Bernstein polynomials as stated, and the replica dual and the storage polynomials certify the same
+    levels. For continuous irreducible data on a nonempty compact metric space of settings both sides of the
+    replica duality are attained, for n >= 2 all words of a fixed duration contract uniformly, and the outer
+    regions are compact, convex and nested. Their Hausdorff distance to the closed region is at most the
+    stated constant over the square root of N, and their intersection is the region. A triangle and a
+    network with two channels show that this order is sharp. (5) For a catalytic cycle with coverages in the
+    simplex and bounded measurable nonnegative rates f, e <= 1, d >= K e, with K > 0 and b >= 0, the maximum
+    rho(b) is attained, the three forms of the mean turnover agree, fast mixtures obey the stated cap, which
+    is attained if K >= 1 + b, short periods obey it in the limit for rates below a common bound, and the
+    mean turnover of every periodic solution and every long-run average is at most rho(b) + C(b)/K. For the
+    stated rates, which are positive and allowed, a two-stroke wave attains rho(b) up to O(1/K), a mixture
+    attains the fast cap asymptotically, and the ratio of the wave to the best fast mixture of this family
+    grows as the square root of K for b = 0 and as K for b > 0. (6) The rates of Foley and Razdan have the
+    stated power form. For a > b > 0 and 0 < alpha < 1 no fast mixture for energies in a closed interval
+    exceeds the best static setting, and the reciprocal static flux is strictly convex. The clipped
+    benchmark has its optimum at the endpoint. For a > 0 and b >= 0 every measurable control in a closed
+    interval obeys the cap U, and the place of the maximum for 0 < alpha < 1 and the numbers of the
+    benchmark are as stated. For b > 0 and positive rates that are continuous on a nonempty compact metric
+    space of settings, the frontier of turnover and work has the stated dual formula, and if f e = d g, the
+    mean work of a word is its jump sum divided by the period, and the second law holds on the closed
+    region.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.PR, math.OC, cond-mat.stat-mech]
+  msc2020: [60J27, 49K15, 82C35, 90C22, 93C15]
+sources:
+- title: "The Converse No-Pumping Theorem, Replica-LP Boundaries, and All-Waveform Limits for Dynamic Catalysis"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25169471
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25169471
+  relationship: formalizes
+  note: >-
+    Preprint, first version December 13, 2026. The formalization covers the numbered theorems and equations (6.2)
+    and (6.3), except for the parts that CLAIM_MAP.tsv lists as not formalized. Not covered are the tables and other
+    certified computations and the periodic witness of Appendix A.
+- title: Clarifying mechanisms and kinetics of programmable catalysis
+  authors: [Brandon L. Foley, Neil K. Razdan]
+  id: 10.1016/j.isci.2024.109543
+  type: paper
+  location: https://doi.org/10.1016/j.isci.2024.109543
+  relationship: background
+  note: Source of the rate constants in Theorem 6.1.
+- title: Directed Flow in Nonadiabatic Stochastic Pumps
+  authors: [Saar Rahav, Jordan Horowitz, Christopher Jarzynski]
+  id: 10.1103/PhysRevLett.101.140602
+  type: paper
+  location: https://doi.org/10.1103/PhysRevLett.101.140602
+  relationship: background
+  note: Background on no-pumping conditions for driven stochastic systems.
+- title: Pumping Restriction Theorem for Stochastic Networks
+  authors: [V. Y. Chernyak, N. A. Sinitsyn]
+  id: 10.1103/PhysRevLett.101.160601
+  type: paper
+  location: https://doi.org/10.1103/PhysRevLett.101.160601
+  relationship: background
+  note: Background on restrictions on currents in periodically driven networks.
+related_formalizations:
+- id: https://github.com/david44hello/paper_converse-no-pumping-dynamic-catalysis/tree/cea390829135097c4e90f4e20318864d4358cf83/lean
+  relationship: builds-on
+  note: >-
+    The first registered version, PALOMAR-2026-12-18-000030, for version 2 of the same paper. It has one compared
+    theorem, Pump.free_period_converse. The present library is new, except for the proof about binomial
+    coefficients in Proofs/Sec4/Binomial.lean. The theorems periodic_state, reference_state and theorem_2_1 cover
+    the content of that theorem for irreducible generators, and also every fixed period.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    The Converse No-Pumping Theorem, Replica-LP Boundaries, and All-Waveform Limits for Dynamic Catalysis
+  abstract: >-
+    Machine-checked proofs of the theorems of a paper on periodically driven Markov networks. An exact
+    converse of the no-pumping theorem describes the affine hull of all period averages of linear outputs,
+    at free and at fixed period. On complete graphs one scalar control synthesizes, at periods of the order
+    of the number of states, a ball of circulations of the optimal order with a number of holds of the
+    optimal order. For continuous data on a compact space of settings a hierarchy of linear programs for N
+    replicas encloses the attainable region with an error of the sharp order one over the square root of N.
+    For a catalytic cycle a bound holds for all bounded measurable waveforms, a two-stroke wave attains it
+    asymptotically, and its advantage over fast switching is unbounded. The published kinetics of Foley and
+    Razdan and a frontier between turnover and work are treated as well.
+status:
+  completeness: complete
+  scope: >-
+    The compared theorems state the numbered results of the paper: Theorems 2.1 to 2.3, 3.1, 3.2, 4.2, 4.3,
+    5.1, 5.2 and 6.1 and Proposition 4.1, with the duality (4.3), the uniform contraction of Section 4.2 and
+    equations (6.2) and (6.3). Not formalized are the remark after Theorem 2.1 on the computation of the two
+    subspaces; the bound for a finite grid of settings in Section 4.1; the words in Theorem 5.2 on the slope
+    ratio, the affinity ln(1/b) and detailed balance at b = 1, which describe the rates; in Section 6.2 the work
+    for measurable energies, the formula for two holds and the 63 sampled points; in Appendix A the periodic
+    witness, and the stability of the mixture with its limit from short periods; and the tables and other
+    certified computations of Sections 2.2, 3.2, 4.4, 5.3 and 6.1. The numbers in Theorem 6.1 are proved. Two
+    values of Appendix A are proved in the library and not compared.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Theorem 4.2 has another proof than in the paper. The supremum of the outputs of all words, minus the
+    optimal rate times their duration, is a convex function of the starting state, and its quadratic
+    envelope is a storage function on the grid. This gives the constant of the paper. Theorem 6.1 (1) is
+    stated for energies in a closed interval, and in Theorem 6.1 (3) the maximizer is clamped to the range
+    of d. The cap of Theorem 5.1 (1) is attained if K >= 1 + b, and the exact value is given for smaller K.
+    Coverages are in the simplex by hypothesis, and long-run averages are limits superior. In place of
+    Brouwer's fixed point theorem Theorem 2.3 uses the no-retraction theorem, which is proved. Fast
+    switching is stated for the closed convex hull of the rates and as a limit of short periods.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: NoPumping
+  statements:
+  - source: "Section 2.1, every word has one periodic state."
+    lean: NoPumping.periodic_state
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 2.1, stationary state and Poisson equation (2.1)."
+    lean: NoPumping.reference_state
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.1, affine hull at free and at fixed period."
+    lean: NoPumping.theorem_2_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.1, last sentence, scalar outputs."
+    lean: NoPumping.theorem_2_1_scalar
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.2, equation (2.4)."
+    lean: NoPumping.theorem_2_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.2, constancy on cycles and on 2-connected blocks."
+    lean: NoPumping.theorem_2_2_cycles
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2.3, convexity and relative interior."
+    lean: NoPumping.theorem_2_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1 (1), static settings and fast mixtures."
+    lean: NoPumping.theorem_3_1_fast
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1 (1), two levels."
+    lean: NoPumping.theorem_3_1_two_levels
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1 (2), area law (3.3)."
+    lean: NoPumping.theorem_3_1_area_law
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.1 (3), cycle space from words of three holds."
+    lean: NoPumping.theorem_3_1_span
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.2, synthesis with at most 16 n (2 n - 1) holds."
+    lean: NoPumping.theorem_3_2_construction
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.2 (1), equation (3.5)."
+    lean: NoPumping.theorem_3_2_radius
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.2 (1), order 1/n."
+    lean: NoPumping.theorem_3_2_order
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3.2 (2), number of holds."
+    lean: NoPumping.theorem_3_2_holds
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 4.1, equation (4.4)."
+    lean: NoPumping.proposition_4_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 4.1, the two programs."
+    lean: NoPumping.proposition_4_1_programs
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 4.1, duality (4.3)."
+    lean: NoPumping.replica_duality
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 4.2, uniform contraction."
+    lean: NoPumping.uniform_contraction
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4.2, nesting and equation (4.5)."
+    lean: NoPumping.theorem_4_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4.2, intersection."
+    lean: NoPumping.theorem_4_2_intersection
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4.3 (1), triangle."
+    lean: NoPumping.theorem_4_3_triangle
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4.3 (2), two channels."
+    lean: NoPumping.theorem_4_3_channels
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 5.1, equation (5.2)."
+    lean: NoPumping.rho_attained
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 5.1, the three forms of the turnover in (5.1)."
+    lean: NoPumping.turnover_averages
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5.1 (1), equation (5.3)."
+    lean: NoPumping.theorem_5_1_fast
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5.1 (1), limit of short periods."
+    lean: NoPumping.theorem_5_1_short_periods
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5.1 (2), equation (5.4)."
+    lean: NoPumping.theorem_5_1_all_waveforms
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5.1, long-run averages."
+    lean: NoPumping.theorem_5_1_long_run
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5.2, equation (5.12)."
+    lean: NoPumping.theorem_5_2_rates
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5.2 (1), two-stroke wave."
+    lean: NoPumping.theorem_5_2_two_stroke
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5.2 (2), mixture."
+    lean: NoPumping.theorem_5_2_mixture
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5.2 (3), separation."
+    lean: NoPumping.theorem_5_2_separation
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6.1 (1), form of the rates."
+    lean: NoPumping.theorem_6_1_rates
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6.1 (1), fast equals static."
+    lean: NoPumping.theorem_6_1_fast_static
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6.1 (1), convexity and the optimum."
+    lean: NoPumping.theorem_6_1_convex
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6.1 (2), clipped benchmark."
+    lean: NoPumping.theorem_6_1_clipped
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6.1 (3), cap for all waveforms."
+    lean: NoPumping.theorem_6_1_cap
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6.1 (3), place of the maximum."
+    lean: NoPumping.theorem_6_1_maximizer
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6.1 (3), numbers of the benchmark."
+    lean: NoPumping.theorem_6_1_benchmark
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 6.2, work identity (6.2) and second law."
+    lean: NoPumping.work_identity
+    module: RegistryChallenge
+    status: proved
+  - source: "Section 6.2, frontier (6.3)."
+    lean: NoPumping.work_frontier
+    module: RegistryChallenge
+    status: proved
