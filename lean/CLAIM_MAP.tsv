@@ -1,0 +1,56 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Section 2.1, every word has one periodic state	Section 2.1	NoPumping.periodic_state	PROVED	For irreducible generators on n >= 1 states and every nonempty word. The state is unique among probability vectors, and all its entries are positive.	yes
+Section 2.1, stationary state and Poisson equation (2.1)	Section 2.1	NoPumping.reference_state	PROVED	For one irreducible generator on n >= 1 states and every linear output with values in a finite-dimensional space. Existence and uniqueness of both.	yes
+Theorem 2.1, affine hull at free and at fixed period	Section 2.1	NoPumping.theorem_2_1	PROVED	For any family of irreducible generators and linear outputs in a finite-dimensional space. For every single period T > 0, and for words with at most dim V + 1 holds.	yes
+Theorem 2.1, last sentence, scalar outputs	Section 2.1	NoPumping.theorem_2_1_scalar	PROVED	Both directions. The identity of the potential is for the vectors of the reachable space.	yes
+Theorem 2.2, equation (2.4)	Section 2.2	NoPumping.theorem_2_2	PROVED	For detailed balance on one connected finite simple graph, with positive rates in both directions of every edge.	yes
+Theorem 2.2, constancy on cycles and on 2-connected blocks	Section 2.2	NoPumping.theorem_2_2_cycles	PROVED	If the reachable space V is all of R^n. Both forms of the criterion, each as an equivalence.	yes
+Theorem 2.3, convexity and relative interior	Section 2.3	NoPumping.theorem_2_3	PROVED	For outputs with a common bound in a finite-dimensional space. The step with a continuous map of a ball is proved from Brouwer's no-retraction theorem, which is proved in the library.	yes
+Theorem 3.1 (1), static settings and fast mixtures	Section 3.1	NoPumping.theorem_3_1_fast	PROVED	For the closed convex hull of the generators, for both scalar families (3.1) and (3.4).	yes
+Theorem 3.1 (1), two levels	Section 3.1	NoPumping.theorem_3_1_two_levels	PROVED	For every measurable control with two values and every period, for both families.	yes
+Theorem 3.1 (2), area law (3.3)	Section 3.1	NoPumping.theorem_3_1_area_law	PROVED	For both families, with the sign of the reversed order.	yes
+Theorem 3.1 (3), cycle space from words of three holds	Section 3.1	NoPumping.theorem_3_1_span	PROVED	For n >= 3, both families and any n distinct levels. With a ball of circulations around 0 that finite words realize.	yes
+Theorem 3.2, synthesis with at most 16 n (2 n - 1) holds	Section 3.2	NoPumping.theorem_3_2_construction	PROVED	For n >= 3 and any n destination columns that are probability vectors, with norm distance at most 1/8 from the identity. Lean states that the word exists. The proof builds it.	yes
+Theorem 3.2 (1), equation (3.5)	Section 3.2	NoPumping.theorem_3_2_radius	PROVED	For n >= 3 and every T > 0. The upper bound also for all real levels.	yes
+Theorem 3.2 (1), order 1/n	Section 3.2	NoPumping.theorem_3_2_order	PROVED	The constants depend on the ratio beta that bounds T/n, not on n or T. With the supremum over all periods.	yes
+Theorem 3.2 (2), number of holds	Section 3.2	NoPumping.theorem_3_2_holds	PROVED	For a ball of positive radius around any circulation, at one fixed period. For the n integer levels and for all real levels of the family (3.4).	yes
+Proposition 4.1, equation (4.4)	Section 4.1	NoPumping.proposition_4_1	PROVED	For every matrix whose columns sum to 0 and N >= 1. With the coefficients of the residual and their uniqueness.	yes
+Proposition 4.1, the two programs	Section 4.1	NoPumping.proposition_4_1_programs	PROVED	For N >= 1 the certified levels are the same set. For storage polynomials of degree at most N.	yes
+Section 4.1, duality (4.3)	Section 4.1	NoPumping.replica_duality	PROVED	For N >= 1, a nonempty compact metric space of settings, continuous irreducible generators on n >= 1 states and continuous linear outputs in a finite-dimensional space. Maximum and minimum are attained.	yes
+Section 4.2, uniform contraction	Section 4.2	NoPumping.uniform_contraction	PROVED	For n >= 2 and continuous irreducible generators on a nonempty compact metric space of settings. With the printed constant, for every positive lower bound of the outflow and every upper bound of the exit rates.	yes
+Theorem 4.2, nesting and equation (4.5)	Section 4.2	NoPumping.theorem_4_2	PROVED	For continuous irreducible generators and continuous outputs on a nonempty compact metric space of settings. Section 4.1 of version 3 does not repeat irreducibility. Every contraction factor theta < 1 of the words of duration tau is allowed.	yes
+Theorem 4.2, intersection	Section 4.2	NoPumping.theorem_4_2_intersection	PROVED	For continuous irreducible generators and continuous outputs on a nonempty compact metric space of settings.	yes
+Theorem 4.3 (1), triangle	Section 4.3	NoPumping.theorem_4_3_triangle	PROVED	For every N >= 1. The region is {0} for the current between any two states.	yes
+Theorem 4.3 (2), two channels	Section 4.3	NoPumping.theorem_4_3_channels	PROVED	For every even N >= 2, with the asymptotic form.	yes
+Section 5.1, equation (5.2)	Section 5.1	NoPumping.rho_attained	PROVED	For b >= 0. The explicit form is that of P.	yes
+Section 5.1, the three forms of the turnover in (5.1)	Section 5.1	NoPumping.turnover_averages	PROVED	For bounded measurable rates and periodic solutions with coverages in the simplex.	yes
+Theorem 5.1 (1), equation (5.3)	Section 5.1	NoPumping.theorem_5_1_fast	PROVED	For b >= 0 and K > 0. The cap is attained if K >= 1 + b. For K <= 1 + b the greatest turnover is stated instead.	yes
+Theorem 5.1 (1), limit of short periods	Section 5.1	NoPumping.theorem_5_1_short_periods	PROVED	For b >= 0, K > 0 and measurable nonnegative rates with f, e <= 1 and d >= K e that stay below a common bound.	yes
+Theorem 5.1 (2), equation (5.4)	Section 5.1	NoPumping.theorem_5_1_all_waveforms	PROVED	For b >= 0, K > 0, bounded measurable nonnegative rates with f, e <= 1 and d >= K e, every period T > 0 and every periodic solution with coverages in the simplex.	yes
+Theorem 5.1, long-run averages	Section 5.1	NoPumping.theorem_5_1_long_run	PROVED	Under the conditions of theorem_5_1_all_waveforms on b, K and the rates, as a limit superior of the averages over [0, T].	yes
+Theorem 5.2, equation (5.12)	Section 5.2	NoPumping.theorem_5_2_rates	PROVED	For K >= 1, R = K and q in [1, K]. The rates are positive and allowed in Theorem 5.1, and f e = d g.	yes
+Theorem 5.2 (1), two-stroke wave	Section 5.2	NoPumping.theorem_5_2_two_stroke	PROVED	For b >= 0 and every maximizer (t, s) of (5.2). With existence and uniqueness of the periodic solution for large K.	yes
+Theorem 5.2 (2), mixture	Section 5.2	NoPumping.theorem_5_2_mixture	PROVED	For b >= 0 and K > 1 + b.	yes
+Theorem 5.2 (3), separation	Section 5.2	NoPumping.theorem_5_2_separation	PROVED	Against the supremum of all fast mixtures of the family (5.12), for b = 0 and for every b > 0.	yes
+Theorem 6.1 (1), form of the rates	Section 6.1	NoPumping.theorem_6_1_rates	PROVED	For every exponent alpha.	yes
+Theorem 6.1 (1), fast equals static	Section 6.1	NoPumping.theorem_6_1_fast_static	PROVED	For energies in a closed interval, a > b > 0 and 0 < alpha < 1.	yes
+Theorem 6.1 (1), convexity and the optimum	Section 6.1	NoPumping.theorem_6_1_convex	PROVED	Strict convexity for a > b > 0 and 0 < alpha < 1. The optimum over all real energies at the pressures and the exponent of the benchmark, without the clip, to within 0.00001 eV.	yes
+Theorem 6.1 (2), clipped benchmark	Section 6.1	NoPumping.theorem_6_1_clipped	PROVED	For the printed pressures, exponent, interval and clip.	yes
+Theorem 6.1 (3), cap for all waveforms	Section 6.1	NoPumping.theorem_6_1_cap	PROVED	For a > 0, b >= 0, a measurable control in a nonempty closed interval, with or without the clip, and every periodic solution with coverages in the simplex.	yes
+Theorem 6.1 (3), place of the maximum	Section 6.1	NoPumping.theorem_6_1_maximizer	PROVED	For a > 0 and 0 < alpha < 1, without the clip. On a nonempty closed bounded interval the value d* is clamped to the range of d.	yes
+Theorem 6.1 (3), numbers of the benchmark	Section 6.1	NoPumping.theorem_6_1_benchmark	PROVED	The clipped part is at most 0.000001, and 423.254 < U < 423.255.	yes
+Section 6.2, work identity (6.2) and second law	Section 6.2	NoPumping.work_identity	PROVED	For nonempty finite words, b > 0 and positive rates with f e = d g that are continuous on a nonempty compact metric space of settings. Along the periodic probability state of the word the mean work is the jump sum divided by the period. The second law for the closed region.	yes
+Section 6.2, frontier (6.3)	Section 6.2	NoPumping.work_frontier	PROVED	For b > 0 and positive rates that are continuous on a nonempty compact metric space of settings, and every work budget that some pair meets.	yes
+Section 6.2, the outer region at a fixed price	Section 6.2	NoPumping.outer_le_of_region	PROVED	For the data of Theorem 4.2 and every linear functional: its values on the outer region exceed a bound on the region by at most the norm of the functional times (4.5).	no
+Appendix A (1), static states	Appendix A	NoPumping.oxidation_static_cap	PROVED	For every constant control s > 0.	no
+Appendix A (3), value of the fast mixture	Appendix A	NoPumping.oxidation_fast_mixture	PROVED	A stationary state of the averaged equations with a turnover above 0.3183636. Its stability is not stated.	no
+Section 2.1, remark after Theorem 2.1, on the computation of the two subspaces	Section 2.1		NOT-FORMALIZED	A remark on exact arithmetic and on sampled families of settings.	no
+Section 2.2, exact check of a graph with six vertices	Section 2.2		NOT-FORMALIZED	A computation. Lean has the criterion.	no
+Section 3.2, reflected words for three to five states	Section 3.2		NOT-FORMALIZED	Interval computations.	no
+Section 4.1, bound for a finite grid of settings, and Section 4.4, bounds from replica programs in exact arithmetic	Sections 4.1 and 4.4		NOT-FORMALIZED	An error estimate for grids, and computations.	no
+Theorem 5.2, slope ratio, affinity ln(1/b) and detailed balance at b = 1	Section 5.2		NOT-FORMALIZED	Words that describe the rates. Lean has the rates and f e = d g.	no
+Section 5.3, brackets for rho(b) and the table of certified ratios	Section 5.3		NOT-FORMALIZED	Interval computations.	no
+Section 6.1, table of pulse waveforms and controls with nonnegative barriers	Section 6.1		NOT-FORMALIZED	Interval computations. The benchmark numbers of Theorem 6.1 are proved.	no
+Section 6.2, work for measurable energies, the formula for two holds and the 63 points	Section 6.2		NOT-FORMALIZED	Lean has the work of finite words and the closure of their outputs.	no
+Appendix A (2), periodic witness	Appendix A		NOT-FORMALIZED	A validated integration of a differential equation.	no
+Appendix A (3), stability of the mixture and its limit from short periods	Appendix A		NOT-FORMALIZED	Lean has the stationary state and its turnover.	no
