@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-24 05:18:31 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `1212d44b9cd9100ce30cebd4dc435ba3dc4343de62aac1f01986c5b37cdac318`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-24 05:18:25 UTC** (signed by DigiCert, serial `0x9126030CF5E328729347A421D1D0CC11`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-24 05:18 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981399 at 2026-12-24 05:59:36 UTC** (block hash `00000000000000000000f86b9b48905180063a81e8cdd04df0793c4750b5c969`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `1212d44b9cd9100ce30cebd4dc435ba3dc4343de62aac1f01986c5b37cdac318`) at **`2026-12-24 05:18:25 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `converse_no_pumping_dynamic_catalysis_v4.pdf.tsr` certifies `converse_no_pumping_dynamic_catalysis_v4.pdf` (SHA-256 `7f53103d3d319d13070fd12c02f394dc18dfd188d489fade9df51959ffc7e758`) at **`2026-12-24 05:18:25 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `1212d44b9cd9100ce30cebd4dc435ba3dc4343de62aac1f01986c5b37cdac318`) — **Pending Bitcoin confirmation — submitted 2026-12-24 05:18 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `converse_no_pumping_dynamic_catalysis_v4.pdf.ots` certifies `converse_no_pumping_dynamic_catalysis_v4.pdf` (SHA-256 `7f53103d3d319d13070fd12c02f394dc18dfd188d489fade9df51959ffc7e758`) — **Pending Bitcoin confirmation — submitted 2026-12-24 05:18 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `1212d44b9cd9100ce30cebd4dc435ba3dc4343de62aac1f01986c5b37cdac318`) — **Confirmed in Bitcoin block #981399 at `2026-12-24 05:59:36 UTC`** (block `00000000000000000000f86b9b48905180063a81e8cdd04df0793c4750b5c969`).
+- **OpenTimestamps (`.ots`):** `converse_no_pumping_dynamic_catalysis_v4.pdf.ots` certifies `converse_no_pumping_dynamic_catalysis_v4.pdf` (SHA-256 `7f53103d3d319d13070fd12c02f394dc18dfd188d489fade9df51959ffc7e758`) — **Confirmed in Bitcoin block #981399 at `2026-12-24 05:59:36 UTC`** (block `00000000000000000000f86b9b48905180063a81e8cdd04df0793c4750b5c969`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://zenodo.org/records/25451936
